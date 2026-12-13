@@ -1,0 +1,232 @@
+{
+  "checker": "tools/check-proof.py",
+  "inputs": {
+    "cases": "evidence/jazz/cases.json"
+  },
+  "input_hashes": {
+    "evidence/jazz/cases.json": "af2f1fd87d719b14cfe3a175c202f7fd21c327d8449bf0e785ef68fd0eafe319",
+    "app/public/site/Left-mask.png": "0be441f0625238ed2d9f5756df99367ad6a1b05e969d829ec80dcda87a6c5121",
+    "app/public/site/Center-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4",
+    "app/public/site/Right-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4",
+    "evidence/jazz/before.png": "ba6c0072d2275d11c29df771125c3513387dd2fb29214c74df1883847234d3e0",
+    "evidence/jazz/after.png": "4274ab1de6831bc848128d02dcf54c88bd81b260317236a36481cf8a4031760a",
+    "evidence/jazz/wide.png": "4a7ab4f50ebd5b7ce228a6bc73480860d2702ab8e5300b1d871287612c1f9299"
+  },
+  "rules": {
+    "canvas": [
+      800,
+      1200
+    ],
+    "allowed_strip_exclusive": [
+      40,
+      820,
+      760,
+      1030
+    ],
+    "mask_threshold": 128,
+    "clear_only_if_covered_alpha_is": 0
+  },
+  "original": "before",
+  "proposed": "after",
+  "revisions": [
+    {
+      "case": "before",
+      "revision": "J-84F7AE65",
+      "image": "evidence/jazz/before.png",
+      "input_hashes": {
+        "evidence/jazz/before.png": "ba6c0072d2275d11c29df771125c3513387dd2fb29214c74df1883847234d3e0",
+        "app/public/site/Left-mask.png": "0be441f0625238ed2d9f5756df99367ad6a1b05e969d829ec80dcda87a6c5121",
+        "app/public/site/Center-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4",
+        "app/public/site/Right-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4"
+      },
+      "bounds": [
+        252,
+        870,
+        548,
+        981
+      ],
+      "ink_bbox": [
+        252,
+        870,
+        548,
+        981
+      ],
+      "total_alpha": 5315374,
+      "cameras": {
+        "Left": {
+          "mask": "app/public/site/Left-mask.png",
+          "covered_alpha": 2145261,
+          "total_alpha": 5315374,
+          "ratio": 0.4035954948795701,
+          "status": "obstructed",
+          "browser_ratio": 0.4035954948795701,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Center": {
+          "mask": "app/public/site/Center-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 5315374,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Right": {
+          "mask": "app/public/site/Right-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 5315374,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        }
+      },
+      "verdict": "obstructed",
+      "reason": "date ink covered by Left (0.403595)",
+      "browser_ratios": [
+        0.4035954948795701,
+        0,
+        0
+      ],
+      "browser_verdict": "obstructed",
+      "browser_disagreement": false
+    },
+    {
+      "case": "after",
+      "revision": "J-1483D735",
+      "image": "evidence/jazz/after.png",
+      "input_hashes": {
+        "evidence/jazz/after.png": "4274ab1de6831bc848128d02dcf54c88bd81b260317236a36481cf8a4031760a",
+        "app/public/site/Left-mask.png": "0be441f0625238ed2d9f5756df99367ad6a1b05e969d829ec80dcda87a6c5121",
+        "app/public/site/Center-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4",
+        "app/public/site/Right-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4"
+      },
+      "bounds": [
+        382,
+        870,
+        678,
+        981
+      ],
+      "ink_bbox": [
+        382,
+        870,
+        678,
+        981
+      ],
+      "total_alpha": 5315374,
+      "cameras": {
+        "Left": {
+          "mask": "app/public/site/Left-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 5315374,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Center": {
+          "mask": "app/public/site/Center-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 5315374,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Right": {
+          "mask": "app/public/site/Right-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 5315374,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        }
+      },
+      "verdict": "clear",
+      "reason": "zero date alpha under every camera mask",
+      "browser_ratios": [
+        0,
+        0,
+        0
+      ],
+      "browser_verdict": "clear",
+      "browser_disagreement": false
+    },
+    {
+      "case": "wide",
+      "revision": "J-51383890",
+      "image": "evidence/jazz/wide.png",
+      "input_hashes": {
+        "evidence/jazz/wide.png": "4a7ab4f50ebd5b7ce228a6bc73480860d2702ab8e5300b1d871287612c1f9299",
+        "app/public/site/Left-mask.png": "0be441f0625238ed2d9f5756df99367ad6a1b05e969d829ec80dcda87a6c5121",
+        "app/public/site/Center-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4",
+        "app/public/site/Right-mask.png": "6773bdca69811757f01cbc69452b76a3ba8eadf1d80e7472f889873ae46ceab4"
+      },
+      "bounds": [
+        171,
+        870,
+        629,
+        981
+      ],
+      "ink_bbox": [
+        171,
+        870,
+        629,
+        981
+      ],
+      "total_alpha": 7801306,
+      "cameras": {
+        "Left": {
+          "mask": "app/public/site/Left-mask.png",
+          "covered_alpha": 1268668,
+          "total_alpha": 7801306,
+          "ratio": 0.16262251474304432,
+          "status": "obstructed",
+          "browser_ratio": 0.16262251474304432,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Center": {
+          "mask": "app/public/site/Center-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 7801306,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        },
+        "Right": {
+          "mask": "app/public/site/Right-mask.png",
+          "covered_alpha": 0,
+          "total_alpha": 7801306,
+          "ratio": 0.0,
+          "status": "clear",
+          "browser_ratio": 0,
+          "browser_delta": 0.0,
+          "browser_agrees": true
+        }
+      },
+      "verdict": "obstructed",
+      "reason": "date ink covered by Left (0.162623)",
+      "browser_ratios": [
+        0.16262251474304432,
+        0,
+        0
+      ],
+      "browser_verdict": "obstructed",
+      "browser_disagreement": false
+    }
+  ],
+  "revision": "J-1483D735",
+  "verdict": "clear",
+  "reason": "proposed case 'after': zero date alpha under every camera mask",
+  "browser_disagreements": []
+}

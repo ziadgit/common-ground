@@ -1,0 +1,27 @@
+{
+  "state": "blocked",
+  "channel": "common-ground",
+  "items": [
+    {
+      "date": "2026-12-13T20:29:49.897Z",
+      "text": "Proof Midnight Jazz Dec 18 from three approaches. Simulated bus shelter. Keep uncut date ink within x=40..760, y=820..1030 on the 800 × 1200 poster. Find a placement with zero covered ink at all three cameras without shrinking the type. Check independently, compare before and after, await designer approval.",
+      "files": []
+    },
+    {
+      "date": "2026-12-13T20:44:35.182Z",
+      "text": "Simulated site https://common-ground-patchwork.vercel.app/?obstruction • J-84F7AE65 left post covers 40.36% of date ink. Center and right clear. Projection uses Blender corners and approximate rectangular post silhouette. Attached manifest and failure view.",
+      "files": [
+        "cameras.json",
+        "before.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-13T20:45:25.845Z",
+      "text": "Revised proof J-1483D735 moves the date 130 px right at the original type size. Zero overlap at every saved camera. DEC 18–20 cannot be cleared within the strip. The Factory Droid Pillow checker matched browser raw results on all nine samples. Designer approval pending.",
+      "files": [
+        "after.jpg",
+        "proof.json"
+      ]
+    }
+  ]
+}

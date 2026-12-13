@@ -1,0 +1,30 @@
+{
+  "state": "blocked",
+  "channel": "common-ground",
+  "items": [
+    {
+      "date": "2026-12-13T19:39:11.771Z",
+      "text": "Patchwork concept • Keep checkout working. Our coding agent drafts a fix for a broken checkout link and a regression test for developer review. A developer decides whether to ship. Accept when the simulated street sign switches between technical and florist proofs, preserves the technical face during a human-only edit, invalidates approval and exports a checked PNG. Owner review required.",
+      "files": []
+    },
+    {
+      "date": "2026-12-13T20:05:02.168Z",
+      "text": "Factory Droid Exec returned two campaign reviews. Rejected ‘fixes’ because it implies shipping without developer review. Checkout studio revision 1A47A4BA restores ‘Patch + test ready for review’ and Maya’s sale. Chrome checked both endpoints, center, PNG, edit invalidation and unchanged developer pixels. Awaiting public URL and owner review.",
+      "files": []
+    },
+    {
+      "date": "2026-12-13T20:12:17.798Z",
+      "text": "Live and verified signed out https://common-ground-patchwork.vercel.app • 1A47A4BA • second concept https://common-ground-patchwork.vercel.app/#appointment • UI SDK Slider, Factory campaign review under Campaign proofs. Owner approval remains pending.",
+      "files": []
+    },
+    {
+      "date": "2026-12-13T20:16:37.692Z",
+      "text": "For owner review: 1A47A4BA, fictional Patchwork concept. Developer decides whether to ship. Left/right layout and PNG checks passed. Attached Droid output and proof captures. No audience claims.",
+      "files": [
+        "droid.txt",
+        "left.jpg",
+        "right.jpg"
+      ]
+    }
+  ]
+}

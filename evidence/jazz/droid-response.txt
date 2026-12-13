@@ -1,0 +1,289 @@
+I wrote the checker, but I could not run it, so I have no computed verdicts yet. You asked for read-only mode, so I made no edits and ran no commands. I read `cases.json`, listed the asset folders and looked at the images. Everything below that is not a direct reading of `cases.json` comes from looking at the images, not from counting pixels.
+
+## What I could tell without running it
+
+**Bounds:** all three cases fit inside the allowed strip [40,820,760,1030] based on their bounds in `cases.json`. Before is [252,870,548,981], after is [382,870,678,981] and wide is [171,870,629,981]. None should be rejected for bounds unless the actual ink spills outside the strip.
+
+**Masks:** only `Left-mask.png` has a white region, a vertical band at roughly x≈272–382. `Center-mask.png` and `Right-mask.png` look all black, so Center and Right should show 0 coverage for every case.
+
+| Case | Revision | Browser [L,C,R] | Likely result |
+|---|---|---|---|
+| before (original) | J-84F7AE65 | [0.4036, 0, 0] | **obstructed**. "DEC" sits inside the Left band, which matches the browser. |
+| after (proposed) | J-1483D735 | [0, 0, 0] | **Unconfirmed.** The text's left edge (x=382) is right at the band's edge. |
+| wide | J-51383890 | [0.1626, 0, 0] | **obstructed**, which matches the browser. |
+
+The case most likely to disagree with the browser is **after**. If any band pixel at or past x=382 is ≥128 where the "D" has ink, the checker will report **obstructed** while the browser reports 0. Run the checker to settle it. The proof will set `browser_disagreement: true` for that revision if they differ.
+
+## How the checker works
+
+- **Coverage:** it adds up the date image's alpha where the mask is ≥128 and divides by the total alpha. The sums are exact integers, so it uses no tolerance. A revision is **clear** only if every camera's covered alpha is exactly 0.
+- **Rejects:** empty ink, missing or unreadable assets, dimensions other than 800x1200, and malformed or out-of-strip bounds. It checks bounds against both the bounds in `cases.json` and the ink's own box from the image.
+- **Browser comparison:** the browser ratios are only compared against, never used for the verdict.
+- **Proof file:** `proof.json` holds SHA-256 hashes, relative paths, and each revision's ID, camera results, verdict and reason.
+- **Exit code:** 0 if the proposed revision (after) is clear, 1 if it is not, 2 if a fatal input error occurs.
+
+## Commands (from the project root)
+
+```sh
+python3 tools/check-proof.py
+cat evidence/jazz/proof.json
+```
+
+The script needs Pillow already installed (`python3 -c "import PIL"`). It takes no arguments and writes only `evidence/jazz/proof.json`.
+
+## `tools/check-proof.py`
+
+```python
+#!/usr/bin/env python3
+"""Standalone date-visibility proof checker for the Midnight Jazz bus shelter.
+
+Independently measures how much date ink each camera mask covers, using only
+Pillow and the supplied PNGs. Browser ratios in cases.json are compared
+against, never trusted.
+"""
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+ROOT = Path(__file__).resolve().parent.parent
+CASES_PATH = "evidence/jazz/cases.json"
+IMAGE_TEMPLATE = "evidence/jazz/{case}.png"
+MASK_TEMPLATE = "app/public/site/{camera}-mask.png"
+PROOF_PATH = "evidence/jazz/proof.json"
+
+CAMERAS = ("Left", "Center", "Right")
+CANVAS = (800, 1200)
+# Exclusive right/bottom.
+STRIP = (40, 820, 760, 1030)
+MASK_THRESHOLD = 128
+ORIGINAL_CASE = "before"
+PROPOSED_CASE = "after"
+
+
+def sha256(rel):
+    path = ROOT / rel
+    if not path.is_file():
+        return None
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def alpha_sum(band):
+    return sum(value * count for value, count in enumerate(band.histogram()))
+
+
+def within_strip(box):
+    left, top, right, bottom = box
+    return (left >= STRIP[0] and top >= STRIP[1]
+            and right <= STRIP[2] and bottom <= STRIP[3])
+
+
+def valid_bounds(bounds):
+    return (isinstance(bounds, list) and len(bounds) == 4
+            and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in bounds)
+            and bounds[0] < bounds[2] and bounds[1] < bounds[3])
+
+
+def load_masks():
+    masks, errors = {}, []
+    for camera in CAMERAS:
+        rel = MASK_TEMPLATE.format(camera=camera)
+        path = ROOT / rel
+        if not path.is_file():
+            errors.append(f"missing mask {rel}")
+            continue
+        try:
+            with Image.open(path) as im:
+                im.load()
+                if im.size != CANVAS:
+                    errors.append(f"mask {rel} is {im.size[0]}x{im.size[1]}, expected {CANVAS[0]}x{CANVAS[1]}")
+                    continue
+                gray = im.convert("L")
+        except Exception as exc:  # unreadable/corrupt file
+            errors.append(f"unreadable mask {rel}: {exc}")
+            continue
+        masks[camera] = gray.point(lambda v: 255 if v >= MASK_THRESHOLD else 0)
+    return masks, errors
+
+
+def check_case(name, spec, masks, mask_errors):
+    image_rel = IMAGE_TEMPLATE.format(case=name)
+    spec = spec if isinstance(spec, dict) else {}
+    bounds = spec.get("bounds")
+    browser = spec.get("ratios")
+    result = {
+        "case": name,
+        "revision": spec.get("revision"),
+        "image": image_rel,
+        "input_hashes": {image_rel: sha256(image_rel)},
+        "bounds": bounds,
+        "ink_bbox": None,
+        "total_alpha": None,
+        "cameras": {},
+        "verdict": "rejected",
+        "reason": None,
+        "browser_ratios": browser,
+        "browser_verdict": None,
+        "browser_disagreement": None,
+    }
+    for camera in CAMERAS:
+        rel = MASK_TEMPLATE.format(camera=camera)
+        result["input_hashes"][rel] = sha256(rel)
+
+    if isinstance(browser, list) and len(browser) == len(CAMERAS) and all(
+            isinstance(v, (int, float)) for v in browser):
+        result["browser_verdict"] = "clear" if all(v == 0 for v in browser) else "obstructed"
+
+    reasons = []
+    if not isinstance(result["revision"], str) or not result["revision"]:
+        reasons.append("missing revision")
+    if not valid_bounds(bounds):
+        reasons.append(f"malformed bounds {bounds!r}")
+    elif not within_strip(bounds):
+        reasons.append(f"text bounds {bounds} outside allowed strip {list(STRIP)}")
+    reasons.extend(mask_errors)
+
+    date = None
+    if not (ROOT / image_rel).is_file():
+        reasons.append(f"missing date image {image_rel}")
+    else:
+        try:
+            with Image.open(ROOT / image_rel) as im:
+                im.load()
+                if im.size != CANVAS:
+                    reasons.append(f"date image {image_rel} is {im.size[0]}x{im.size[1]}, "
+                                   f"expected {CANVAS[0]}x{CANVAS[1]}")
+                elif "A" not in im.getbands() and "transparency" not in im.info:
+                    reasons.append(f"date image {image_rel} has no alpha channel")
+                else:
+                    date = im.convert("RGBA").getchannel("A")
+        except Exception as exc:
+            reasons.append(f"unreadable date image {image_rel}: {exc}")
+
+    if date is not None:
+        total = alpha_sum(date)
+        result["total_alpha"] = total
+        bbox = date.getbbox()
+        result["ink_bbox"] = list(bbox) if bbox else None
+        if total == 0 or bbox is None:
+            reasons.append("empty date ink")
+        else:
+            if not within_strip(bbox):
+                reasons.append(f"date ink {list(bbox)} outside allowed strip {list(STRIP)}")
+            for i, camera in enumerate(CAMERAS):
+                mask = masks.get(camera)
+                if mask is None:
+                    continue
+                covered = alpha_sum(ImageChops.multiply(date, mask))
+                entry = {
+                    "mask": MASK_TEMPLATE.format(camera=camera),
+                    "covered_alpha": covered,
+                    "total_alpha": total,
+                    "ratio": covered / total,
+                    "status": "clear" if covered == 0 else "obstructed",
+                }
+                if result["browser_verdict"] is not None:
+                    b = browser[i]
+                    entry["browser_ratio"] = b
+                    entry["browser_delta"] = covered / total - b
+                    entry["browser_agrees"] = (covered == 0) == (b == 0)
+                result["cameras"][camera] = entry
+
+    if reasons:
+        result["verdict"] = "rejected"
+        result["reason"] = "; ".join(reasons)
+    else:
+        blocked = [c for c, e in result["cameras"].items() if e["covered_alpha"] > 0]
+        if blocked:
+            result["verdict"] = "obstructed"
+            result["reason"] = "date ink covered by " + ", ".join(
+                f"{c} ({result['cameras'][c]['ratio']:.6f})" for c in blocked)
+        else:
+            result["verdict"] = "clear"
+            result["reason"] = "zero date alpha under every camera mask"
+
+    if result["browser_verdict"] is not None and result["verdict"] != "rejected":
+        result["browser_disagreement"] = result["verdict"] != result["browser_verdict"]
+    return result
+
+
+def main():
+    proof = {
+        "checker": "tools/check-proof.py",
+        "inputs": {"cases": CASES_PATH},
+        "input_hashes": {CASES_PATH: sha256(CASES_PATH)},
+        "rules": {
+            "canvas": list(CANVAS),
+            "allowed_strip_exclusive": list(STRIP),
+            "mask_threshold": MASK_THRESHOLD,
+            "clear_only_if_covered_alpha_is": 0,
+        },
+        "original": ORIGINAL_CASE,
+        "proposed": PROPOSED_CASE,
+        "revisions": [],
+        "revision": None,
+        "verdict": "rejected",
+        "reason": None,
+    }
+
+    cases = None
+    try:
+        cases = json.loads((ROOT / CASES_PATH).read_text())
+        if not isinstance(cases, dict) or not cases:
+            raise ValueError("cases.json must be a non-empty object")
+    except Exception as exc:
+        proof["reason"] = f"cannot load {CASES_PATH}: {exc}"
+        cases = None
+
+    if cases is not None:
+        masks, mask_errors = load_masks()
+        for camera in CAMERAS:
+            rel = MASK_TEMPLATE.format(camera=camera)
+            proof["input_hashes"][rel] = sha256(rel)
+        for name in cases:
+            rel = IMAGE_TEMPLATE.format(case=name)
+            proof["input_hashes"][rel] = sha256(rel)
+        for required in (ORIGINAL_CASE, PROPOSED_CASE):
+            if required not in cases:
+                cases[required] = {}
+        proof["revisions"] = [check_case(n, s, masks, mask_errors) for n, s in cases.items()]
+
+        proposed = next(r for r in proof["revisions"] if r["case"] == PROPOSED_CASE)
+        proof["revision"] = proposed["revision"]
+        proof["verdict"] = proposed["verdict"]
+        proof["reason"] = f"proposed case '{PROPOSED_CASE}': {proposed['reason']}"
+        proof["browser_disagreements"] = [
+            r["case"] for r in proof["revisions"] if r["browser_disagreement"]]
+
+    out = ROOT / PROOF_PATH
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(proof, indent=2) + "\n")
+
+    for r in proof["revisions"]:
+        ratios = [round(r["cameras"][c]["ratio"], 6) if c in r["cameras"] else None for c in CAMERAS]
+        flag = ""
+        if r["browser_disagreement"]:
+            flag = "  <-- DISAGREES WITH BROWSER"
+        print(f"{r['case']:>8} {r['revision']}: {r['verdict']:<10} computed={ratios} "
+              f"browser={r['browser_ratios']} ({r['browser_verdict']}){flag}")
+        print(f"         reason: {r['reason']}")
+    print(f"verdict: {proof['verdict']} ({proof['reason']})")
+    print(f"wrote {PROOF_PATH}")
+
+    if cases is None:
+        return 2
+    return 0 if proof["verdict"] == "clear" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+The script never imports the web scorer. It reads only `evidence/jazz/cases.json`, the case PNGs in `evidence/jazz/` and the three masks.
