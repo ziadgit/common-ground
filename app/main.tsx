@@ -1,3 +1,4 @@
+import Ellis from "./Ellis"
 import {coverage,percentage} from "./sightline";
 import Jazz from "./Jazz";
 import { ReadTest } from "./ReadTest";
@@ -95,6 +96,7 @@ function App() {
   const [ok, approve] = useState(false);
   const [ready, loaded] = useState(false);
   const frame = useRef(0);
+  const [ellis,visit]=useState(new URLSearchParams(location.search).has("ellis"))
   const [model, show] = useState(false);
   const [full, expand] = useState(false);
   useEffect(() => {
@@ -237,7 +239,7 @@ function App() {
         <button className="modelBtn" onClick={() => show(true)}>
           3D model
         </button>
-        <small>{sf?'SF · SIMULATION':'SIMULATED INSTALLATION'}</small>
+        <button title="Simulated installation · Open Ellis and Larkin" className="visitSF" onClick={()=>visit(true)}>SF block · 3D</button>
         {sf&&<div className="credit">Fixed photo · <a href="https://commons.wikimedia.org/wiki/File:Sentinel_Building_San_Francisco_at_night.jpg" target="_blank" rel="noreferrer">Dllu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · Simulated sign and post</div>}
         <button
           className="zoom"
@@ -518,6 +520,7 @@ function App() {
           </div>
         </form>
       </dialog>
+      {ellis&&ready&&<Ellis plates={plates} close={()=>visit(false)}/>}
       {model && <Model obstruction={inspection} plates={plates} close={() => show(false)} />}
     </>
   );

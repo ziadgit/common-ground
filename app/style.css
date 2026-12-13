@@ -748,3 +748,14 @@ footer {
 @media(max-width:480px){.receiptBody .tasks{gap:5px}.receiptBody .tasks button{font-size:11px;padding:9px 6px}}
 header .receiptBody button[aria-label="Close handoff"] svg{display:block;width:16px;height:16px}
 header .receiptBody button[aria-label="Close handoff"]{padding:10px}
+.visitSF{position:absolute;left:3%;top:22px;background:#ffefce;color:#22232a;font-size:12px;padding:10px 14px}
+.visitSF:hover,.ellis button[aria-pressed=true]{background:#ff723d;color:#171718}
+.ellis{width:min(1250px,96vw);padding:18px 22px;background:#11151c}
+.ellis code,.ellis a{color:#ff9a74}.ellis code{font-size:10px;letter-spacing:.12em}.ellis h2{font-size:23px}
+.ellis .stage{height:min(52svh,54vw);margin-bottom:0;border-radius:9px 9px 0 0}
+.siteVerdict{display:flex;justify-content:space-between;padding:10px 15px;background:#202735;color:#dadfec;font-size:12px;border-radius:0 0 9px 9px}
+.siteVerdict b{color:#ffd399}.sfViews{flex-wrap:wrap;gap:6px;margin:12px 0}
+.sfViews button{font-size:12px;padding:8px 11px}
+.ellis .axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ellis p{margin:6px 0;line-height:1.5}
+@media(max-width:740px){.visitSF{font-size:11px;padding:9px 7px}.ellis{padding:12px}.ellis .stage{height:34svh}.siteVerdict{font-size:10px;padding:9px 4px}.sfViews button{font-size:11px;padding:7px}.sfViews .grow{display:none}.ellis .axes{grid-template-columns:1fr 1fr;gap:5px 12px}.ellis .axes>div{display:block}.ellis .axes .row{min-width:0}.ellis .axes input{margin:6px 0}.ellis p{font-size:11px}}

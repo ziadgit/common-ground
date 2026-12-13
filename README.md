@@ -1,6 +1,6 @@
 # Common Ground
 
-**[Open the studio](https://common-ground-patchwork.vercel.app) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:22 walkthrough](evidence/Common-Ground-review.mp4)**
+**[Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:22 walkthrough](evidence/Common-Ground-review.mp4)**
 
 One street post can hide a different word from each end of the sidewalk. Common Ground lets outdoor designers catch that problem before printing, move the affected copy, and take a specific revision into human review.
 
@@ -16,6 +16,20 @@ One street post can hide a different word from each end of the sidewalk. Common 
 | Left approach | Right approach after moving the headline |
 | --- | --- |
 | ![Developer proof with the obstruction](evidence/dual-first.jpg) | ![Everyday headline clear while the bouquet remains partially obscured](evidence/dual-fixed.jpg) |
+
+## A real billboard site in San Francisco
+
+[Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Use **Close-up** to compare the current Developer and Everyday designs in the existing flat format. You can edit in the studio and reopen **SF block · 3D**.
+
+![3D model of the intersection looking west on Ellis](evidence/ellis-start.jpg)
+
+[Clear Channel unit 001149](https://cco.my.salesforce-sites.com/slickspdf?ids=169980) faces east on the south side of Ellis, listed 87 feet west of Larkin. The face measures 24′6″ × 12′3″. The reference photograph places it on the east wall above the shorter corner building. The location refers to the documented site. Patchwork artwork is a simulation.
+
+The [Blender script](tools/ellis.py) builds 64 masses from [DataSF Building Footprints](https://data.sf.gov/d/ynuv-fyni) using exterior rings and median heights. The local axes follow [city street centerlines](https://data.sf.gov/d/3psu-pn9h) at 37.784235739, −122.41770675. The wall is roughly 27 m west of the Larkin frontage. We estimated a center height of 18.2 m from the photo. Street details, facades, traffic, distant skyline and lighting are illustrative. The city data includes older geometry and does not establish present conditions.
+
+The [viewer](app/Ellis.tsx) checks 40 × 20 rays from the camera against a box approximating the 8.9 m corner building. The estimated share of total panel area hidden by that building changes from 0% at Intersection to 71% at South curb. Trees, fixtures and other buildings are excluded from this calculation. The studio's headline checks are separate. No field survey or installation approval is implied.
+
+The [local geometry subset](tools/ellis.json) is derived from the city’s public domain footprint dataset. Run `python3 tools/ellis.py` in the Blender Python environment from the project root to regenerate the GLB. [The optional data refresh](tools/ellis-data.py) uses the city's live endpoint and may return different geometry.
 
 ## How we used the sponsor tools
 
@@ -78,6 +92,7 @@ node axes.mjs
 node obstruction-test.mjs http://127.0.0.1:4173/
 node reading.mjs
 node photo.mjs
+node ellis-test.mjs
 node board-test.mjs
 ```
 

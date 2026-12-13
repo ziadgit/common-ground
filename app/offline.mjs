@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 const assets = [
   "index.html",
   "corner.glb",
+  "ellis.glb",
   "sentinel.jpg",
   "droid.txt",
   ...readdirSync("dist/site").map((f) => "site/" + f),

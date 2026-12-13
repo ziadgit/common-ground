@@ -17,6 +17,11 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   await page.getByRole("slider").press("End");
+  await page.getByText("SF block · 3D").click();
+  await page.locator(".ellis canvas").waitFor();
+  await page.getByText("South curb", {exact:true}).click();
+  await page.getByText("71% behind corner roof").waitFor();
+  await page.getByLabel("Close SF block").click();
   await page.getByText("3D model").click();
   await page.waitForFunction(
     () => document.querySelector(".stage canvas")?.width > 310,
