@@ -1,6 +1,6 @@
 # Common Ground
 
-**[Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:22 walkthrough](evidence/Common-Ground-review.mp4)**
+**[Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:17 walkthrough](evidence/Common-Ground-SF.mp4)**
 
 One street post can hide a different word from each end of the sidewalk. Common Ground lets outdoor designers catch that problem before printing, move the affected copy, and take a specific revision into human review.
 
@@ -55,9 +55,9 @@ Built for [Sleigh the Backlog](https://community.vercel.com/hackathons/sleigh-th
 
 | Resource | What actually ran | Evidence |
 | --- | --- | --- |
-| **Vercel Board** | We created and claimed two project-specific tasks through the CLI. We recorded the rejected claim, attached the Droid output, camera manifest, site proofs and independent results, then put the work on hold for owner review. | [Public-safe checkout history](app/board.json) · [Jazz history](app/jazz-board.json) · [Snapshot tool](board-snapshot.mjs) · walkthrough 1:15 |
-| **Factory Primitives** | Factory Droid Exec critiqued and revised three campaign briefs. A separate Droid run wrote a standalone Pillow checker. We ran it locally against the browser’s exported alpha images and Blender masks. | [Prompt](evidence/prompt.txt) · [Droid response](evidence/droid.txt) · [Checker source](tools/check-proof.py) · [Report](evidence/jazz/proof.json) · 0:32 and 1:59 |
-| **UI SDK** | React Slider drives the angle and movable concert date. Tabs select proof editors and camera approaches. Dialog manages focus in the Board history. Chrome automation used these labeled controls to revise just one face and stop at approval. | [Studio](app/main.tsx) · [Shelter](app/Jazz.tsx) · [Handoff](app/Receipt.tsx) · [Agent test](app/handoff.mjs) · 0:11 and 0:40 |
+| **Vercel Board** | We created and claimed two project-specific tasks through the CLI. We recorded the rejected claim, attached the Droid output, camera manifest, site proofs and independent results, then put the work on hold for owner review. | [Public-safe checkout history](app/board.json) · [Jazz history](app/jazz-board.json) · [Snapshot tool](board-snapshot.mjs) · walkthrough 1:24 |
+| **Factory Primitives** | Factory Droid Exec critiqued and revised three campaign briefs. A separate Droid run wrote a standalone Pillow checker. We ran it locally against the browser’s exported alpha images and Blender masks. | [Prompt](evidence/prompt.txt) · [Droid response](evidence/droid.txt) · [Checker source](tools/check-proof.py) · [Report](evidence/jazz/proof.json) · 0:50 and 1:54 |
+| **UI SDK** | React Slider drives the angle and movable concert date. Tabs select proof editors and camera approaches. Dialog manages focus in the Board history. Chrome automation used these labeled controls to revise just one face and stop at approval. | [Studio](app/main.tsx) · [Shelter](app/Jazz.tsx) · [Handoff](app/Receipt.tsx) · [Agent test](app/handoff.mjs) · 0:35 and 0:57 |
 | **Vercel deployment** | Vercel serves a Vite production build from app/. All poster rendering, measurements, local approvals and exports run in the browser. | [Deployment](https://common-ground-patchwork.vercel.app) · [Configuration](app/vercel.json) |
 
 Open **Handoff** in the studio header. **Current proof** shows your local revision, copy, measured coverage and next step. Download a review note to pass those results to a teammate. The two other tabs show saved Board tasks. Jump to the [checkout history](https://common-ground-patchwork.vercel.app/?handoff) or [shelter history](https://common-ground-patchwork.vercel.app/?obstruction&handoff). Download the original Droid response, camera manifest or independent proof from the corresponding history.
