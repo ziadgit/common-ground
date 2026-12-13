@@ -759,3 +759,14 @@ header .receiptBody button[aria-label="Close handoff"]{padding:10px}
 .ellis .axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .ellis p{margin:6px 0;line-height:1.5}
 @media(max-width:740px){.visitSF{font-size:11px;padding:9px 7px}.ellis{padding:12px}.ellis .stage{height:34svh}.siteVerdict{font-size:10px;padding:9px 4px}.sfViews button{font-size:11px;padding:7px}.sfViews .grow{display:none}.ellis .axes{grid-template-columns:1fr 1fr;gap:5px 12px}.ellis .axes>div{display:block}.ellis .axes .row{min-width:0}.ellis .axes input{margin:6px 0}.ellis p{font-size:11px}}
+.ellis .stage{height:min(45svh,52vw)}
+.ellis .sweep,.ellis .format{display:flex;align-items:center;gap:5px}
+.ellis .sweep{margin:9px 0;padding:5px 7px;border-radius:9px;background:#202735}
+.ellis .sweep input{flex:1;min-width:32px;margin:4px 9px;cursor:ew-resize}
+.ellis .sweep button,.ellis .format button{padding:7px 10px;font-size:12px}
+.ellis .sweep button{background:#353f51}
+.ellis .sweep button:hover{background:#525f75}
+@media(max-width:740px){.ellis .stage{height:30svh}.ellis .sweep button,.ellis .format button{font-size:10px;padding:7px 5px}.ellis code{font-size:8px;letter-spacing:0}.ellis h2{font-size:16px}.ellis .sweep input{margin:4px}.ellis .sweep{padding:4px;gap:3px}.ellis .row{gap:5px}}
+.ellis .sweep .runSweep{background:#ffdcc2;color:#14151c;font-weight:700}
+.ellis .sweep .runSweep:hover{background:#ff995e}
+@media(max-width:380px){.ellis .sweep{flex-wrap:wrap}.ellis .sweep input{order:5;flex-basis:100%}.ellis .sweep button{flex:auto}}

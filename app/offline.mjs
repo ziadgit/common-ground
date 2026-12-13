@@ -5,6 +5,7 @@ const assets = [
   "index.html",
   "corner.glb",
   "ellis.glb",
+  ...readdirSync("dist/ellis").map((f) => "ellis/" + f),
   "sentinel.jpg",
   "droid.txt",
   ...readdirSync("dist/site").map((f) => "site/" + f),

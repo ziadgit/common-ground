@@ -19,11 +19,21 @@ One street post can hide a different word from each end of the sidewalk. Common 
 
 ## A real billboard site in San Francisco
 
-[Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Use **Close-up** to compare the current Developer and Everyday designs in the existing flat format. You can edit in the studio and reopen **SF block · 3D**.
+[Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Choose **Play sweep** to move the camera around the proposed 48-ridge panel at sign height. The two live campaign images occupy opposite faces and mix in the middle. The **Flat** toggle compares individual designs in the documented format. You can edit in the studio and reopen **SF block · 3D**.
 
 ![3D model of the intersection looking west on Ellis](evidence/ellis-start.jpg)
 
 [Clear Channel unit 001149](https://cco.my.salesforce-sites.com/slickspdf?ids=169980) faces east on the south side of Ellis, listed 87 feet west of Larkin. The face measures 24′6″ × 12′3″. The reference photograph places it on the east wall above the shorter corner building. The location refers to the documented site. Patchwork artwork is a simulation.
+
+| Developer angle | Everyday angle |
+| --- | --- |
+| ![Developer design projected onto the ridged sign](evidence/ellis-Developer.jpg) | ![Everyday design from the other side](evidence/ellis-Everyday.jpg) |
+
+**Photo mapping.** Choose **710 Ellis** to see the brick building on the opposite corner. [Archcast’s 2006 street photo](https://commons.wikimedia.org/wiki/File:Automobile_accident_at_Ellis_and_Larkin_Street,_San_Francisco.jpg) supplies the window bay, fire escape, awning, brick and window samples. The [710 Ellis leasing sheet](https://images1.showcase.com/d2/ok9pLCiaStnQEDQxa-d-ONQDQhZ35jE4tbnHDcL3KgY/document.pdf) helped identify the building. We cropped, straightened, rescaled and repeated parts of the image. The adapted photo textures and their rendered adaptations are available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Some samples repeat elsewhere on the block. This is a historic visual reference. Current tenants and facade details may differ.
+
+![Historic photo details on the opposite corner](evidence/ellis-710.jpg)
+
+Other materials use [Poly Haven CC0](https://polyhaven.com/license) scans of [asphalt](https://polyhaven.com/a/asphalt_02), [plaster](https://polyhaven.com/a/white_plaster_02) and [concrete](https://polyhaven.com/a/concrete_wall_004). To rebuild the textures, save the original Archcast image as `ellis47674799.jpg` and the 1K diffuse JPGs as `asphalt_02.jpg`, `white_plaster_02.jpg` and `concrete_wall_004.jpg` in a source directory. Run `python3 tools/ellis-textures.py /path/to/source`. [Three.js texture mapping and panel geometry](app/ellisMaterials.ts) keep the materials fixed to surfaces as the camera moves.
 
 The [Blender script](tools/ellis.py) builds 64 masses from [DataSF Building Footprints](https://data.sf.gov/d/ynuv-fyni) using exterior rings and median heights. The local axes follow [city street centerlines](https://data.sf.gov/d/3psu-pn9h) at 37.784235739, −122.41770675. The wall is roughly 27 m west of the Larkin frontage. We estimated a center height of 18.2 m from the photo. Street details, facades, traffic, distant skyline and lighting are illustrative. The city data includes older geometry and does not establish present conditions.
 

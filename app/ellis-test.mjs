@@ -11,9 +11,19 @@ try{
  const click=name=>d.getByRole('button',{name,exact:true}).click()
  await d.locator('canvas').waitFor()
  await snap('start')
- for(const name of ['South curb','Across Ellis','Rooftops','Close-up','Everyday']){
+ for(const name of ['South curb','Across Ellis','Rooftops','Close-up','Developer','Mix','Everyday','710 Ellis']){
   await click(name);await snap(name.split(' ')[0])
  }
+ await click('Play sweep')
+ await d.getByText('Stop',{exact:true}).waitFor()
+ await d.getByText('Play sweep',{exact:true}).waitFor()
+ const range=d.getByLabel('Sweep dual billboard at sign height')
+ assert.equal(await range.inputValue(),'55')
+ await range.press('Home')
+ assert.equal(await range.inputValue(),'-55')
+ await click('Flat')
+ await click('Everyday')
+ await click('Dual view')
  await d.locator('.stage').press('ArrowLeft')
  await click('Intersection')
  await p.setViewportSize({width:390,height:844})
