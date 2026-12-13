@@ -22,7 +22,7 @@ function Street({site,url,overlay}:{site:Site,url:string,overlay:boolean}){
 export default function Jazz(){
  const [views,load]=useState<Site[]>([]),[error,fail]=useState(false)
  useEffect(()=>{loadSite().then(load).catch(()=>fail(true))},[])
- return <div className="jazz"><header><a href="./"><ArrowLeft size={17}/>Common Ground</a><div className="grow"/><Receipt shelter/><b>Obstruction review</b></header>
+ return <div className="jazz">
  {views.length?<Editor views={views}/>:<main>{error?'Site assets unavailable. Reload to verify the masks.':'Loading street views…'}</main>}</div>
 }
 function Editor({views}:{views:Site[]}){
@@ -60,7 +60,15 @@ function Editor({views}:{views:Site[]}){
  ctx.font='27px Arial';ctx.fillText('Estimated date ink covered by the projected post. This simulation does not certify site visibility or readability.',100,1810)
  const a=document.createElement('a');a.href=page.toDataURL();a.download=fresh.revision+'.png';a.click()
  }
- return <main>
+ return <>
+ <header><a href="./"><ArrowLeft size={17}/>Common Ground</a><div className="grow"/><Receipt shelter proof={{
+ title:"Midnight Jazz",revision:check.revision,
+ state:before?"Original comparison":locked?"Approved locally":check.clear?"Ready for review":"Needs revision",
+ copy:[date+" · Center at "+active+" px"],
+ checks:[check.valid?views.map((v,i)=>v.name+" "+(check.ratios[i]?pct(check.ratios[i])+" hidden":"Clear")).join(" · "):"Date outside the strip"],
+ next:before?"Return to After to review the revision.":locked?"Download the approved proof.":check.clear?"Review all three approaches.":fix===null?"Shorten the date or change the layout.":"Move the date to "+fix+" px and recheck the three views."
+ }}/><b>Obstruction review</b></header>
+ <main>
  <div className="row intro"><div><h1>Midnight Jazz</h1><p>Bus shelter · Simulated site · Concept work</p></div><div className="grow"/>
  <button onClick={()=>show(true)}>3D model</button><button disabled={!past.length} onClick={undo}><Undo2/>Undo</button>
  <button className="hot" disabled={!check.clear||before} onClick={()=>{if(locked)download();else if(score(ink,x,views).clear)sign(check.revision)}}>{locked?<Download/>:<Check/>}{locked?'Download proof':'Approve proof'}</button></div>
@@ -90,5 +98,5 @@ function Editor({views}:{views:Site[]}){
  <p>Droid wrote an independent Pillow checker. All nine sample measurements matched the browser exactly. Your changes are checked locally in the browser. The saved report covers only the original, corrected and wider date samples.</p>
  <a className="report" download href="/site/proof.json"><Download size={16}/>Download sample report</a>
  </details>
- </main>
+ </main></>
 }

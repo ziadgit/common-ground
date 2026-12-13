@@ -741,3 +741,10 @@ footer {
 .receiptBody .decision{display:grid;gap:5px;margin:16px 0 10px;padding:14px;background:#272421;border-left:3px solid #ff9862;border-radius:4px;color:#fff5e6}
 .decision span{font-size:13px;color:#ffbd97}
 .receiptBody .tasks{flex-wrap:wrap}
+.proofReadout{display:grid;gap:10px;margin:18px 0}
+.proofReadout > div{padding:16px;background:#fff0d7;color:#191920;border-radius:8px}
+.proofReadout > div h3{color:inherit;font-size:20px;line-height:1.16;white-space:pre-line}
+.proofReadout > div p{color:#604a38;font-size:13px;margin:9px 0 0}
+@media(max-width:480px){.receiptBody .tasks{gap:5px}.receiptBody .tasks button{font-size:11px;padding:9px 6px}}
+header .receiptBody button[aria-label="Close handoff"] svg{display:block;width:16px;height:16px}
+header .receiptBody button[aria-label="Close handoff"]{padding:10px}

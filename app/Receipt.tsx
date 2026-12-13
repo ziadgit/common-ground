@@ -12,7 +12,34 @@ import checkout from "./board.json";
 import jazz from "./jazz-board.json";
 import {useState} from "react";
 
-export function Receipt({shelter=false}:{shelter?:boolean}) {
+type Proof = {
+  title: string
+  revision: string
+  state: string
+  checks: string[]
+  copy: string[]
+  next: string
+}
+function Current({proof}: {proof:Proof}) {
+  const note = [
+    "Common Ground · "+proof.title, "Local revision "+proof.revision, proof.state,
+    "", ...proof.copy, "", ...proof.checks, "", proof.next, "",
+    "Simulated installation. Coverage measures ink only. Review artwork separately.",
+    "Browser draft. No update sent to Vercel Board."
+  ].join("\n")
+  return <>
+    <DialogDescription>{proof.title} · Local revision {proof.revision}</DialogDescription>
+    <div className="decision"><strong>{proof.state}</strong><span>{proof.next}</span></div>
+    <div className="proofReadout">
+      {proof.copy.map((line,i)=><div key={i}><h3>{line}</h3><p>{proof.checks[i]}</p></div>)}
+    </div>
+    <p>Simulated installation. Coverage measures ink only. Review artwork separately.</p>
+    <a download={"handoff-"+proof.revision+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(note)}>Download review note</a>
+    <p>Only you see these edits. Nothing is sent to Vercel Board.</p>
+  </>
+}
+export function Receipt({shelter=false,proof}:{shelter?:boolean,proof:Proof}) {
+  const [local,showLocal]=useState(!new URLSearchParams(location.search).has("handoff"))
   const [isJazz,switchTask]=useState(shelter)
   const board=isJazz?jazz:checkout
   const titles = isJazz?["Acceptance criteria","Obstructed date","Checked revision"]:[
@@ -38,9 +65,11 @@ export function Receipt({shelter=false}:{shelter?:boolean}) {
         </div>
         <DialogTitle>Vercel Board handoff</DialogTitle>
         <div className="row tasks">
-        <button aria-pressed={!isJazz} onClick={()=>switchTask(false)}>Checkout</button>
-        <button aria-pressed={isJazz} onClick={()=>switchTask(true)}>Midnight Jazz</button>
+        <button aria-pressed={local} onClick={()=>showLocal(true)}>Current proof</button>
+        <button aria-pressed={!local&&!isJazz} onClick={()=>{showLocal(false);switchTask(false)}}>Checkout</button>
+        <button aria-pressed={!local&&isJazz} onClick={()=>{showLocal(false);switchTask(true)}}>Midnight Jazz</button>
         </div>
+        {local?<Current proof={proof}/>:<>
         <div className="decision">
           <strong>{board.state === "blocked" ? "Awaiting owner approval" : board.state}</strong>
           <span>{isJazz ? "J-1483D735 · Date moved 130 px · 3 clear views" : "1A47A4BA · Shipping stays with the developer"}</span>
@@ -72,6 +101,7 @@ export function Receipt({shelter=false}:{shelter?:boolean}) {
           ))}
         </ol>
         <p>{isJazz ? <><a href="/site/proof.json" download>Download sample proof.json</a> · <a href="/site/cameras.json" download>Camera manifest</a></> : <a href="/droid.txt" download>Download original Droid response</a>}</p>
+        </>}
       </DialogContent>
     </Dialog>
   );

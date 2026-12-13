@@ -212,7 +212,13 @@ function App() {
           <ChevronDown size={15} />
         </div>
         <div className="grow" />
-        <Receipt/>
+        <Receipt proof={{
+          title:"Patchwork / "+data.name,revision,
+          state:invalid?"Needs revision":ok?"Approved locally":"Ready for review",
+          copy:[data.technicalHeadline,data.humanHeadline],
+          checks:hits.map((n,j)=>(j?"Everyday · +45°":"Developer · −45°")+" · "+(plates[j].overflow?"Check copy length":inspection?percentage(n):"Post disabled")),
+          next:blocked?"Revise the rejected headline.":plates.some(p=>p.overflow)?"Shorten the copy to fit.":obscured?"Move the obstructed headlines and recheck both endpoints.":ok?"Export the approved artwork.":"Review both illustrations and the shared promise."
+        }}/>
         <button
           onClick={() => document.querySelector("main")?.scrollIntoView()}
         >
