@@ -1,0 +1,8 @@
+{
+  "engine": "Factory Droid SDK",
+  "revision": "C809D8B",
+  "correction": "The editor note is wrong to say the first headline does not name the cake. \"Your cake is ready. Did you hear?\" does mention the cake. It only leaves out Sam and the missing email.",
+  "risk": "The line \"A small fix, checked by a person\" could read as a finished fix. Neither headline says the fix is only a draft, so people might assume an automatic or shipped fix.",
+  "suggestion": "Missing email: draft fix and test await review",
+  "humanCheck": "\"Clear\" was only checked at -45 and +45 degrees. A person still needs to check meaning, tone, distance, lighting, other angles and the brief's promises. Not approved."
+}

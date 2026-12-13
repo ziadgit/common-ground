@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-13",
+  "files": 6,
+  "draft": {
+    "id": "mission-bakery",
+    "originalBrief": "Patchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship. Illustrate a fictional San Francisco bakery with a birthday cake waiting at the counter and a customer named Sam. Do not promise sales, delivery or an automatic fix.",
+    "sharedLine": "A small fix, checked by a person.",
+    "technicalHeadline": "Missing email gets draft fix, test, developer review",
+    "humanHeadline": "Your cake is ready. Did you hear?",
+    "visualMotif": "A white bakery box with a blue ribbon on a wooden counter, a pickup slip tucked under the string, and a phone beside it with an empty inbox.",
+    "humanScene": "In a fictional San Francisco bakery, morning fog hangs outside the window. A birthday cake with candles sits boxed at the counter. Its pickup slip reads Sam. Behind the counter, a baker checks the clock. Across town, Sam looks at a quiet phone and wonders if the order went through. In a small inset, a developer reads a draft fix and a regression test and decides whether to ship them.",
+    "sourceClaim": "Patchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship.",
+    "reviewNote": "The first headline is friendly but vague. It does not name Sam or the cake, and it does not say the problem was a pickup email that never arrived. The question also reads like a teaser instead of a clear moment. The revision names Sam, the cake, and the missing email in plain words, and it makes no promise about the outcome.",
+    "revision": "Sam's cake is ready, but the pickup email never came",
+    "reviewRequired": true,
+    "unsupportedClaims": [
+      "Patchwork fixes bugs automatically",
+      "Fixes ship without developer review",
+      "Every fix is guaranteed to work",
+      "The bakery will sell more cakes",
+      "Customers will never miss a pickup email again",
+      "Patchwork handles cake delivery",
+      "The bakery is a real San Francisco business",
+      "Sam is a real customer",
+      "Fixes are ready in minutes or by a set time"
+    ]
+  },
+  "report": {
+    "first": "556B1798",
+    "before": [
+      "−45° · 9.0% hidden",
+      "+45° · 11.6% hidden"
+    ],
+    "revised": "52C1FFF3",
+    "edited": [
+      "−45° · 9.0% hidden",
+      "+45° · 12.8% hidden"
+    ],
+    "final": "C809D8B",
+    "after": [
+      "−45° · Clear",
+      "+45° · Clear"
+    ],
+    "developerBefore": "fdeec1723ae3002cc1f1cfe478f8f027596508a2f603e6db95775bfceac16c73",
+    "developerAfterCopyEdit": "fdeec1723ae3002cc1f1cfe478f8f027596508a2f603e6db95775bfceac16c73",
+    "approved": false
+  },
+  "audit": {
+    "engine": "Factory Droid SDK",
+    "revision": "C809D8B",
+    "correction": "The editor note is wrong to say the first headline does not name the cake. \"Your cake is ready. Did you hear?\" does mention the cake. It only leaves out Sam and the missing email.",
+    "risk": "The line \"A small fix, checked by a person\" could read as a finished fix. Neither headline says the fix is only a draft, so people might assume an automatic or shipped fix.",
+    "suggestion": "Missing email: draft fix and test await review",
+    "humanCheck": "\"Clear\" was only checked at -45 and +45 degrees. A person still needs to check meaning, tone, distance, lighting, other angles and the brief's promises. Not approved."
+  },
+  "items": [
+    {
+      "date": "2026-12-13T22:20:09.370Z",
+      "text": "Common Ground · Bakery proof\nPatchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship. Illustrate a fictional San Francisco bakery with a birthday cake waiting at the counter and a customer named Sam. Do not promise sales, delivery or an automatic fix.\nAcceptance: use Factory to draft two headlines, import in Chrome, revise only the everyday copy, verify the other pixels, clear both endpoint headlines and stop at owner review.",
+      "files": []
+    },
+    {
+      "date": "2026-12-13T22:25:47.575Z",
+      "text": "Droid Exec drafted 556B1798. Replaced “Your cake is ready. Did you hear?” with “Sam's cake is ready, but the pickup email never came”. Only the second line names Sam and the missing pickup email.",
+      "files": [
+        "response.json",
+        "original.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-13T22:25:51.528Z",
+      "text": "Chrome checked 52C1FFF3 after the copy edit. Developer pixels matched. Final layout C809D8B cleared both endpoint headlines. Review the illustration and claims before approving. No automated approval.",
+      "files": [
+        "report.json",
+        "checked.jpg",
+        "owner.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-13T22:36:03.097Z",
+      "text": "Factory Droid SDK audited C809D8B. The first headline did mention cake. The audit correctly caught that mistake but also said neither headline mentions a draft. The technical headline does say “draft fix”. Suggested wording is optional. Checked artwork unchanged. Owner approval still pending.",
+      "files": [
+        "audit.json"
+      ]
+    }
+  ]
+}

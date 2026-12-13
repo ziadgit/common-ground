@@ -44,7 +44,7 @@ export function sheet(
     96,
     "#ff7944",
   );
-  label("Patchwork   /   " + data.sharedLine, 250, "bold 90px Arial");
+  label((data.brand||"Patchwork")+"   /   " + data.sharedLine, 250, "bold 90px Arial");
   lines.forEach((s, i) => label(s, 355 + 56 * i));
   const street = document.createElement("canvas");
   street.style.cssText = "width:1200px;height:720px;position:fixed;top:-2000px";
@@ -95,7 +95,7 @@ export function sheet(
     "Fictional illustration. This approval covers the creative only.",
     start + 1890,
   );
-  label("A developer decides whether to ship the proposed fix.", start + 1960);
+  label(data.brand?"Review your messages at the intended site before printing.":"A developer decides whether to ship the proposed fix.", start + 1960);
   const a = document.createElement("a");
   a.download = "Review-" + revision + ".png";
   a.href = out.toDataURL();

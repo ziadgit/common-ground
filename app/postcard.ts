@@ -1,6 +1,6 @@
 // Original screen-print illustration, composed in logical 1200 × 540 units.
 export const greeting="San Francisco, you look good in fog."
-export function postcard(copy:string,right:boolean){
+export function postcard(copy:string,right:boolean,custom=false){
  const canvas=document.createElement("canvas")
  canvas.width=2400;canvas.height=1080;canvas.dataset.postcard="true"
  const c=canvas.getContext("2d")!
@@ -46,7 +46,7 @@ export function postcard(copy:string,right:boolean){
  c.restore()
  // A single small mark in the margin. No wordmark or product line.
  c.save();c.translate(right?1140:56,52);c.scale(.78,.78)
- for(let i=0;i<4;i++){fill("M0 0L-22 -1L-22 -22L0 -12Z",red);c.rotate(Math.PI/2)}
+ if(custom){for(const [r,color] of [[26,red],[11,cream],[5,navy]] as const){c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle=color;c.fill()}}else for(let i=0;i<4;i++){fill("M0 0L-22 -1L-22 -22L0 -12Z",red);c.rotate(Math.PI/2)}
  c.restore()
  const ink=document.createElement("canvas");ink.width=2400;ink.height=1080
  const ctx=ink.getContext("2d")!;ctx.scale(2,2)

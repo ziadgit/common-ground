@@ -18,7 +18,7 @@ export const cases = [
     humanHeadline: "A missed email can leave a bike stand empty.",
   },
 ];
-export type Campaign = (typeof cases)[number];
+export type Campaign = (typeof cases)[number] & {brand?:string};
 export const ink = "#151510",
   orange = "#ff5116",
   paper = "#fff1d6";
@@ -55,6 +55,10 @@ export function proof(data: Campaign, human: boolean,swap=false) {
     c.fillText(str, x, y);
   }
   rect(0, 0, 1200, 540, paper);
+  if(data.brand){
+    dot(62,46,21,orange);dot(62,46,9,paper);dot(62,46,4)
+    c.font="bold 38px Arial";c.fillStyle=ink;c.fillText(data.brand,99,60,380)
+  }else{
   for (let i = 0; i < 4; i++) {
     c.save();
     c.translate(64, 46);
@@ -63,8 +67,9 @@ export function proof(data: Campaign, human: boolean,swap=false) {
     c.restore();
   }
   label("Patchwork", 99, 60, "bold 38px Arial");
+  }
   c.textAlign = "right";
-  label(data.sharedLine, 1158, 59, "bold 32px Arial");
+  if(data.brand){c.font="bold 32px Arial";c.fillStyle=ink;c.fillText(data.sharedLine,1158,59,650)}else label(data.sharedLine, 1158, 59, "bold 32px Arial");
   c.textAlign = "left";
   rect(42, 88, 1116, 3);
   const bike = data.id === "appointment",
@@ -110,6 +115,42 @@ export function proof(data: Campaign, human: boolean,swap=false) {
   }
   c.lineCap = "round";
   c.lineJoin = "round";
+  if(data.brand){
+    c.translate(940,312)
+    const teal="#14797a",gold="#ffb733"
+    if(data.id==="bay"&&!human){
+      dot(0,0,185,teal);dot(0,0,162,paper)
+      for(let i=0;i<12;i++){c.rotate(Math.PI/6);rect(-4,-149,8,20)}
+      path("M-72 -63L0 0L59 -112",ink,17);dot(0,0,15,orange)
+      path("M-193 92Q-60 199 190 50",orange,10)
+    }else if(data.id==="bay"){
+      dot(61,-43,134,gold)
+      path("M-211 20H210L140 106H-128Z")
+      rect(-150,-50,280,70,teal);rect(-101,-111,180,61,orange)
+      rect(-62,-149,39,38);rect(10,-149,39,38)
+      for(let j=0;j<7;j++)rect(-131+j*36,-32,21,31,paper)
+      for(let j=0;j<3;j++)rect(-85+j*53,-97,37,28,paper)
+      for(let i=0;i<3;i++){c.translate(0,30);path("M-210 82Q-172 53 -141 82T-72 82T-3 82T66 82T135 82T204 82",paper,24);path("M-210 82Q-172 53 -141 82T-72 82T-3 82T66 82T135 82T204 82",teal,13)}
+    }else if(data.id==="bloom"){
+      if(human){
+        path("M-5 1V240M-5 167Q-167 180 -168 73Q-41 50 -5 167M-4 177Q5 81 153 62Q151 174 -4 177",teal,9)
+        c.translate(-5,-50)
+      }
+      for(let i=0;i<12;i++){c.rotate(Math.PI/6);if(human)dot(0,-111,38,orange);else rect(-8,-190,16,55,orange)}
+      dot(0,0,human?78:105,human?ink:gold)
+      dot(-28,-11,9,paper);dot(27,-11,9,paper);path("M-31 22Q0 56 31 22",paper,7)
+    }else if(human){
+      dot(0,0,188);for(let r=88;r<184;r+=14){dot(0,0,0);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.strokeStyle="#444347";c.lineWidth=3;c.stroke()}
+      dot(0,0,73,orange);dot(0,0,13,paper)
+      path("M183 -164V-31L120 69",teal,17)
+    }else{
+      for(let i=-9;i<=9;i++){
+        const a=16+Math.pow(Math.cos(i*.66),2)*152*(1-Math.abs(i)/12)
+        path("M"+i*22+" "+(-a)+"v"+(2*a),i<0?teal:orange,14)
+      }
+    }
+    return {canvas,overflow,columns}
+  }
   path(
     "M1210 425 C1110 510 1120 300 1005 395S730 555 728 421Q725 357 796 340",
     orange,

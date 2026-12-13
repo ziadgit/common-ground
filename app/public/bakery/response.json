@@ -1,0 +1,24 @@
+{
+  "id": "mission-bakery",
+  "originalBrief": "Patchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship. Illustrate a fictional San Francisco bakery with a birthday cake waiting at the counter and a customer named Sam. Do not promise sales, delivery or an automatic fix.",
+  "sharedLine": "A small fix, checked by a person.",
+  "technicalHeadline": "Missing email gets draft fix, test, developer review",
+  "humanHeadline": "Your cake is ready. Did you hear?",
+  "visualMotif": "A white bakery box with a blue ribbon on a wooden counter, a pickup slip tucked under the string, and a phone beside it with an empty inbox.",
+  "humanScene": "In a fictional San Francisco bakery, morning fog hangs outside the window. A birthday cake with candles sits boxed at the counter. Its pickup slip reads Sam. Behind the counter, a baker checks the clock. Across town, Sam looks at a quiet phone and wonders if the order went through. In a small inset, a developer reads a draft fix and a regression test and decides whether to ship them.",
+  "sourceClaim": "Patchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship.",
+  "reviewNote": "The first headline is friendly but vague. It does not name Sam or the cake, and it does not say the problem was a pickup email that never arrived. The question also reads like a teaser instead of a clear moment. The revision names Sam, the cake, and the missing email in plain words, and it makes no promise about the outcome.",
+  "revision": "Sam's cake is ready, but the pickup email never came",
+  "reviewRequired": true,
+  "unsupportedClaims": [
+    "Patchwork fixes bugs automatically",
+    "Fixes ship without developer review",
+    "Every fix is guaranteed to work",
+    "The bakery will sell more cakes",
+    "Customers will never miss a pickup email again",
+    "Patchwork handles cake delivery",
+    "The bakery is a real San Francisco business",
+    "Sam is a real customer",
+    "Fixes are ready in minutes or by a set time"
+  ]
+}

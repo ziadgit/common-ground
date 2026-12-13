@@ -1,0 +1,1 @@
+Patchwork drafts a fix and regression test for a missing cake pickup email. A developer reviews both and decides whether to ship. Illustrate a fictional San Francisco bakery with a birthday cake waiting at the counter and a customer named Sam. Do not promise sales, delivery or an automatic fix.

@@ -1,3 +1,4 @@
+import {Bakery} from "./Bakery"
 import {
   Dialog,
   DialogBackdrop,
@@ -38,8 +39,9 @@ function Current({proof}: {proof:Proof}) {
     <p>Only you see these edits. Nothing is sent to Vercel Board.</p>
   </>
 }
-export function Receipt({shelter=false,proof}:{shelter?:boolean,proof:Proof}) {
+export function Receipt({shelter=false,bakery=false,proof}:{shelter?:boolean,bakery?:boolean,proof:Proof}) {
   const [local,showLocal]=useState(!new URLSearchParams(location.search).has("handoff"))
+  const [run,showRun]=useState(bakery)
   const [isJazz,switchTask]=useState(shelter)
   const board=isJazz?jazz:checkout
   const titles = isJazz?["Acceptance criteria","Obstructed date","Checked revision"]:[
@@ -49,7 +51,7 @@ export function Receipt({shelter=false,proof}:{shelter?:boolean,proof:Proof}) {
     "Proofs sent for review",
   ];
   return (
-    <Dialog defaultOpen={new URLSearchParams(location.search).has("handoff")}>
+    <Dialog onOpenChange={open=>{if(open&&bakery){showLocal(false);showRun(true)}}} defaultOpen={new URLSearchParams(location.search).has("handoff")}>
       <DialogTrigger className="receipt">
         <ClipboardList />
         Handoff
@@ -66,10 +68,11 @@ export function Receipt({shelter=false,proof}:{shelter?:boolean,proof:Proof}) {
         <DialogTitle>Vercel Board handoff</DialogTitle>
         <div className="row tasks">
         <button aria-pressed={local} onClick={()=>showLocal(true)}>Current proof</button>
-        <button aria-pressed={!local&&!isJazz} onClick={()=>{showLocal(false);switchTask(false)}}>Checkout</button>
-        <button aria-pressed={!local&&isJazz} onClick={()=>{showLocal(false);switchTask(true)}}>Midnight Jazz</button>
+        <button aria-pressed={!local&&!run&&!isJazz} onClick={()=>{showLocal(false);showRun(false);switchTask(false)}}>Checkout</button>
+        <button aria-pressed={!local&&!run&&isJazz} onClick={()=>{showLocal(false);showRun(false);switchTask(true)}}>Midnight Jazz</button>
+        <button aria-pressed={!local&&run} onClick={()=>{showLocal(false);showRun(true)}}>Bakery run</button>
         </div>
-        {local?<Current proof={proof}/>:<>
+        {local?<Current proof={proof}/>:run?<Bakery/>:<>
         <div className="decision">
           <strong>{board.state === "blocked" ? "Awaiting owner approval" : board.state}</strong>
           <span>{isJazz ? "J-1483D735 · Date moved 130 px · 3 clear views" : "1A47A4BA · Shipping stays with the developer"}</span>

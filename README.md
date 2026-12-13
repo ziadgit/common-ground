@@ -1,17 +1,33 @@
 # Common Ground
 
-**[Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:17 walkthrough](evidence/Common-Ground-SF.mp4)**
+**[Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
 
 One street post can hide a different word from each end of the sidewalk. Common Ground lets outdoor designers catch that problem before printing, move the affected copy, and take a specific revision into human review.
 
 ![The same street post crosses the developer side of Patchwork’s simulated billboard](evidence/dual-first.jpg)
+
+## Start your own billboard
+
+Choose **New billboard** or [open the builder directly](https://common-ground-patchwork.vercel.app/?new). Try Ferry, Sunshine, Live music or Start blank. Supply a brand, one promise and two headlines. Both illustrated proofs update as you type. Build the sign, check the post, revise and review. Export before reloading. The builder runs locally and never submits visitor text to the private sponsor accounts.
+
+![Building the two faces for a ferry service](evidence/new-builder.jpg)
+
+## Follow one real production run
+
+[Compare the proofs](https://common-ground-patchwork.vercel.app/?bakery&handoff) · [Open the checked revision](https://common-ground-patchwork.vercel.app/?bakery) · [Run the worker locally](workflow/README.md)
+
+We created a dedicated bakery task on Vercel Board. Our local worker claimed that exact task and passed its source text to Factory Droid Exec. The first response included part of the prompt in the source. Exact matching rejected it. After we corrected the prompt, Chrome imported the draft into the deployed studio, edited one face and checked the rendered result. The developer canvas hashes matched across the copy edit.
+
+Naming Sam and the missing email raised the everyday headline obstruction from 11.6% to 12.8%. Changing placement brought both endpoints to zero. The worker attached the results and blocked the task for owner review. A separate Factory Droid SDK run caught an error in the previous critique and introduced another. We annotated both on Board. The public Handoff shows this saved run. **Try SDK wording** lets visitors test the alternative without changing the recorded proof.
+
+[Board snapshot](app/bakery.json) · [Factory draft](app/public/bakery/response.json) · [Browser report](app/public/bakery/report.json) · [SDK audit](app/public/bakery/audit.json)
 
 ## Try it in a minute
 
 1. **Walk past the billboard.** Use the slider, arrow keys, or endpoint buttons. One fictional coding agent drafts a checkout fix and a regression test. A developer decides whether to ship. The other side shows why the same broken link matters to a florist. The two images mix in the middle. Everyone can explore both readings.
 2. **Check the obstruction.** The simulated post covers part of both headlines. Choose **Proofs** and move only the everyday headline. The developer artwork stays intact. **Clear both headlines** moves the copy beside the illustration at the same type size. Check the illustrations too, since the post remains in place.
 3. **Review the claim.** Expand **Factory Droid · Source and revision**. Compare the original brief, draft and edited copy. Reject a headline to download a targeted revision request. Approve locally and export the PNG or review sheet. Any edit invalidates approval.
-4. **Try a harder case.** Open [Midnight Jazz](https://common-ground-patchwork.vercel.app/?obstruction), reveal the post mask and find a clear date position. Switch to **DEC 18–20**. The wider date needs a design decision.
+4. **Try a harder case.** Use the campaign picker to open [Midnight Jazz](https://common-ground-patchwork.vercel.app/?obstruction), reveal the post mask and find a clear date position. Switch to **DEC 18–20**. The wider date needs a design decision.
 
 | Left approach | Right approach after moving the headline |
 | --- | --- |
@@ -55,12 +71,12 @@ Built for [Sleigh the Backlog](https://community.vercel.com/hackathons/sleigh-th
 
 | Resource | What actually ran | Evidence |
 | --- | --- | --- |
-| **Vercel Board** | We created and claimed two project-specific tasks through the CLI. We recorded the rejected claim, attached the Droid output, camera manifest, site proofs and independent results, then put the work on hold for owner review. | [Public-safe checkout history](app/board.json) · [Jazz history](app/jazz-board.json) · [Snapshot tool](board-snapshot.mjs) · walkthrough 1:24 |
-| **Factory Primitives** | Factory Droid Exec critiqued and revised three campaign briefs. A separate Droid run wrote a standalone Pillow checker. We ran it locally against the browser’s exported alpha images and Blender masks. | [Prompt](evidence/prompt.txt) · [Droid response](evidence/droid.txt) · [Checker source](tools/check-proof.py) · [Report](evidence/jazz/proof.json) · 0:50 and 1:54 |
+| **Vercel Board** | We created and claimed three project-specific tasks through the CLI. We recorded the rejected claim, attached the Droid output, camera manifest, site proofs and independent results, then put the work on hold for owner review. | [Public-safe checkout history](app/board.json) · [Jazz history](app/jazz-board.json) · [Snapshot tool](board-snapshot.mjs) · walkthrough 1:24 |
+| **Factory Primitives** | Factory Droid Exec drafted and critiqued campaign copy. The TypeScript SDK audited the bakery proof. A separate Droid run wrote a standalone Pillow checker. We ran it locally against the browser’s exported alpha images and Blender masks. | [Prompt](evidence/prompt.txt) · [Droid response](evidence/droid.txt) · [Checker source](tools/check-proof.py) · [Report](evidence/jazz/proof.json) · 0:50, 1:43 and 2:13 |
 | **UI SDK** | React Slider drives the angle and movable concert date. Tabs select proof editors and camera approaches. Dialog manages focus in the Board history. Chrome automation used these labeled controls to revise just one face and stop at approval. | [Studio](app/main.tsx) · [Shelter](app/Jazz.tsx) · [Handoff](app/Receipt.tsx) · [Agent test](app/handoff.mjs) · 0:35 and 0:57 |
 | **Vercel deployment** | Vercel serves a Vite production build from app/. All poster rendering, measurements, local approvals and exports run in the browser. | [Deployment](https://common-ground-patchwork.vercel.app) · [Configuration](app/vercel.json) |
 
-Open **Handoff** in the studio header. **Current proof** shows your local revision, copy, measured coverage and next step. Download a review note to pass those results to a teammate. The two other tabs show saved Board tasks. Jump to the [checkout history](https://common-ground-patchwork.vercel.app/?handoff) or [shelter history](https://common-ground-patchwork.vercel.app/?obstruction&handoff). Download the original Droid response, camera manifest or independent proof from the corresponding history.
+Open **Handoff** in the studio header. **Current proof** shows your local revision, copy, measured coverage and next step. Download a review note to pass those results to a teammate. The other tabs show saved Board tasks. Jump to the [checkout history](https://common-ground-patchwork.vercel.app/?handoff) or [shelter history](https://common-ground-patchwork.vercel.app/?obstruction&handoff). Download the original Droid response, camera manifest or independent proof from the corresponding history.
 
 **Where the person steps in.** The original wording implied that the agent could ship a fix. The studio preserves the developer’s decision. Board tracks that handoff separately from local demo approvals. The public timeline is a saved CLI snapshot. A visitor cannot write to the team’s account. The sample drafts are real, saved Droid outputs. No model or Board credentials are sent to the browser.
 
@@ -112,6 +128,8 @@ node reading.mjs
 node photo.mjs
 node ellis-test.mjs
 node postcard-test.mjs
+node bakery-test.mjs
+node create-test.mjs
 node board-test.mjs
 ```
 

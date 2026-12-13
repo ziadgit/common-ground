@@ -1,3 +1,6 @@
+import {Create} from "./Create"
+import {bakery} from "./Bakery"
+import batch from "./bakery.json"
 import {postcard,greeting} from "./postcard"
 import Ellis from "./Ellis"
 import {coverage,percentage} from "./sightline";
@@ -33,17 +36,24 @@ import {
 import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
-import { cases, proof } from "./poster";
+import { cases, proof,type Campaign } from "./poster";
 import Street from "./Street";
 
+const catalog:Campaign[]=[...cases,bakery]
+const batchIndex=cases.length
 function App() {
-  const [i, select] = useState(location.hash === "#appointment" ? 1 : 0);
+  const [making,make]=useState<"new"|"edit"|null>(new URLSearchParams(location.search).has("new")?"new":null)
+  function closeMaker(){
+    make(null)
+    const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u)
+  }
+  const [i, select] = useState(new URLSearchParams(location.search).has("bakery")?batchIndex:location.hash === "#appointment" ? 1 : 0);
   const [cards,setCards]=useState<Record<number,{active:boolean,text:string,right:boolean}>>(()=>new URLSearchParams(location.search).has("postcard")?{[i]:{active:true,text:greeting,right:true}}:{})
   const card=cards[i]??{active:false,text:greeting,right:true}
   const quiet=card.active
-  const [drafts, save] = useState(cases);
-  const [sources, store] = useState<Source[]>(factory.campaigns);
-  const [initial, remember] = useState(cases);
+  const [drafts, save] = useState(catalog);
+  const [sources, store] = useState<Source[]>([...factory.campaigns,batch.draft]);
+  const [initial, remember] = useState(catalog);
   const [rejections, reject] = useState<
     Record<number, { headline: string; reason: string }>
   >({});
@@ -54,7 +64,20 @@ function App() {
   const [view, focus] = useState("Both");
   const data = quiet?{...drafts[i],humanHeadline:card.text}:drafts[i],
     source = sources[i];
-  const imported = i >= cases.length;
+  const custom=!!data.brand
+  const company=data.brand||'Patchwork'
+  const imported = i >= cases.length
+  function build(d:Campaign){
+    const n=making==='edit'?i:drafts.length
+    const src:Source={...d,sourceClaim:d.technicalHeadline,humanScene:d.humanHeadline,visualMotif:d.id,reviewRequired:true,unsupportedClaims:[]}
+    const put=<T,>(items:T[],item:T)=>{const next=[...items];next[n]=item;return next}
+    store(put(sources,src));save(put(drafts,d));remember(put(initial,d))
+    layout({...layouts,[n]:[false,false]})
+    setCards({...cards,[n]:{active:false,text:greeting,right:true}})
+    const updated={...rejections};delete updated[n];reject(updated)
+    closeMaker();choose(n);shareMode(false);inspect(true);mask(false);siteUrl(sf,true);walk(-45,true)
+    window.scrollTo(0,0)
+  }
   function shareMode(active:boolean){
     const url=new URL(location.href)
     if(active)url.searchParams.set("postcard","1");else url.searchParams.delete("postcard")
@@ -67,8 +90,12 @@ function App() {
   }
   function choose(n: number) {
     shareMode(!!cards[n]?.active)
+    const page=new URL(location.href)
+    if(n===batchIndex)page.searchParams.set('bakery','1');else page.searchParams.delete('bakery')
+    page.searchParams.delete('handoff')
+    history.replaceState(null,"",page)
     select(n);
-    history.replaceState(null, "", n === 1 ? "#appointment" : "#checkout");
+    history.replaceState(null, "", n === 1 ? "#appointment" : n===batchIndex?"#bakery":"#checkout");
     walk(cards[n]?.active?45:-45, true);
     approve(false);
     focus("Both");
@@ -101,7 +128,7 @@ function App() {
   }
   const [inspection,inspect]=useState(!location.search.includes("studio"))
   const [showMask,mask]=useState(false)
-  const [layouts,layout]=useState<Record<number,boolean[]>>({})
+  const [layouts,layout]=useState<Record<number,boolean[]>>({[batchIndex]:[true,true]})
   const normal=layouts[i]??[false,false]
   const swaps=quiet?[normal[0],card.right]:normal
   function reposition(side:number){
@@ -141,11 +168,11 @@ function App() {
   }
   const dev = useMemo(
     () => proof(data, false,swaps[0]),
-    [swaps[0],data.technicalHeadline, data.id, data.sharedLine, ready],
+    [swaps[0],data.technicalHeadline, data.id, data.brand, data.sharedLine, ready],
   );
   const human = useMemo(
-    () => quiet?postcard(data.humanHeadline,swaps[1]):proof(data, true,swaps[1]),
-    [quiet,swaps[1],data.humanHeadline, data.id, data.sharedLine, ready],
+    () => quiet?postcard(data.humanHeadline,swaps[1],custom):proof(data, true,swaps[1]),
+    [quiet,swaps[1],data.humanHeadline, data.id, data.brand, data.sharedLine, ready],
   );
   const plates = useMemo(() => [dev, human], [dev, human]);
   const images = useMemo(
@@ -178,7 +205,7 @@ function App() {
     ctx.font = "36px monospace";
     plates.forEach((p, j) => {
       ctx.fillText(
-        "PATCHWORK   /   " +
+        company.toUpperCase()+"   /   " +
           (j ? "EVERYDAY" : "DEVELOPER") +
           "   /   CONCEPT   /   " +
           revision,
@@ -188,13 +215,13 @@ function App() {
       ctx.drawImage(p.canvas, 80, 120 + j * 1200);
     });
     const a = document.createElement("a");
-    a.download = "Patchwork-" + revision + ".png";
+    a.download = (custom?"Billboard-":"Patchwork-") + revision + ".png";
     a.href = out.toDataURL();
     a.click();
   }
   const blocked = !!pending && pending === data.humanHeadline;
   const invalid = plates.some((x) => x.overflow) || blocked||obscured;
-  const risky =
+  const risky = !custom &&
     /\b(guarantee[sd]?|automatically (ships?|deploys?|fixes?)|always works|never fails|no review|without review|zero downtime)\b|100%/i.test(
       [data.sharedLine, data.technicalHeadline, data.humanHeadline].join(" "),
     );
@@ -214,27 +241,27 @@ function App() {
           </svg>
           Common Ground
         </div>
-        <button className="obLink" aria-pressed={inspection} onClick={()=>{inspect(!inspection);approve(false);siteUrl(sf,!inspection)}}>Obstruction review</button>
+        <button className="createButton" onClick={()=>make("new")}><span aria-hidden="true">+</span>New billboard</button>
         <div className="choose">
           <select
             aria-label="Campaign"
             value={i}
             onChange={(e) => {
-              if(e.target.value==="jazz"){location.href="?obstruction";return}choose(+e.target.value);
+              if(e.target.value==="jazz"){window.open("?obstruction","_blank","noopener");return}choose(+e.target.value);
             }}
           >
             {drafts.map((d, j) => (
               <option key={j} value={j}>
-                Patchwork / {d.name}
+                {d.brand?"My billboard / "+d.brand:j===batchIndex?"Board / Bakery pickup":"Patchwork / "+d.name}
               </option>
             ))}
-            <option value="jazz">Midnight Jazz / Bus shelter</option>
+            <optgroup label="Other installations"><option value="jazz">Midnight Jazz / Bus shelter</option></optgroup>
           </select>
           <ChevronDown size={15} />
         </div>
         <div className="grow" />
-        <Receipt proof={{
-          title:"Patchwork / "+data.name+(quiet?" · SF postcard":""),revision,
+        <Receipt bakery={i===batchIndex} proof={{
+          title:company+" / "+(custom?"Custom billboard":i===batchIndex?"Bakery pickup":data.name)+(quiet?" · SF postcard":""),revision,
           state:invalid?"Needs revision":ok?"Approved locally":"Ready for review",
           copy:[data.technicalHeadline,data.humanHeadline],
           checks:hits.map((n,j)=>(j?"Everyday · +45°":"Developer · −45°")+" · "+(plates[j].overflow?"Check copy length":inspection?percentage(n):"Post disabled")),
@@ -307,16 +334,24 @@ function App() {
           </div>
         </div>
       </section>
-      {inspection&&<div className="inspection">
+      <div className="inspection">
+      <button className="obLink" aria-pressed={inspection} onClick={()=>{inspect(!inspection);approve(false);siteUrl(sf,!inspection)}}>Obstruction review</button>
+      {custom&&<button onClick={()=>make("edit")}>Edit brief</button>}
+      {inspection&&<>
       <div className="readings">
       {live.map((n,j)=><button key={j} onClick={()=>walk(j?45:-45)} aria-pressed={angle===(j?45:-45)}>
         <b>{j?"Everyday":"Developer"}</b><em>{percentage(n)}</em></button>)}
       </div>
       <button aria-pressed={showMask} onClick={()=>mask(!showMask)}>{showMask?"Hide mask":"Highlight post"}</button>
       <button className="hot" disabled={!obscured||plates.some(p=>p.overflow)} onClick={()=>reposition(2)}>{obscured?"Clear both headlines":"Both endpoints clear"}</button>
-      <a href="?obstruction">Bus shelter ↗</a>
-      </div>}
+      </>}
+      </div>
+      {making&&<Create seed={making==="edit"?drafts[i]:undefined} build={build} close={closeMaker}/>}
       <main>
+        {i===batchIndex&&!quiet&&<div className="runNote">
+          <div><strong>Board / Bakery pickup</strong><p>Factory suggested “{batch.audit.suggestion}”. Check the claim against the brief before approving.</p></div>
+          <button onClick={()=>{change({...data,technicalHeadline:data.technicalHeadline===batch.audit.suggestion?bakery.technicalHeadline:batch.audit.suggestion});walk(-45);focus("Both")}}>{data.technicalHeadline===batch.audit.suggestion?"Restore checked copy":"Try SDK wording"}</button>
+        </div>}
         {quiet&&<p className="cardNote">SF postcard · Only the logo appears on the everyday side. Edit the greeting below or turn off SF postcard to restore your original copy.</p>}
         {sf&&<p className="photoNote">San Francisco · Sentinel Building, 916 Kearny Street. The photograph stays fixed. Viewing angles and obstruction measurements refer to the simulated installation. Exports use the studio street.</p>}
         <div className="row">
@@ -324,13 +359,13 @@ function App() {
           <span>Concept work</span>
           <div className="grow" />
 
-          <button onClick={() => {save(drafts.map((x,j)=>i===j?initial[i]:x));setCards({...cards,[i]:{active:false,text:greeting,right:true}});shareMode(false);approve(false);layout({...layouts,[i]:[false,false]})}}>
+          <button onClick={() => {save(drafts.map((x,j)=>i===j?initial[i]:x));setCards({...cards,[i]:{active:false,text:greeting,right:true}});shareMode(false);approve(false);layout({...layouts,[i]:i===batchIndex?[true,true]:[false,false]})}}>
             <RotateCcw />
             Reset
           </button>
         </div>
         <p>
-          <b className="fiction">Fictional brief · </b>
+          <b className="fiction">{custom?"Your brief":"Fictional brief"} · </b>
           {data.originalBrief}
         </p>
         {inspection&&<details><summary>How headline obstruction is measured</summary><p>One simulated street post crosses both readings. The figures under the street show how much of each visible headline the post covers at the current angle. The flat proofs check the two end views separately. The center mixes the artwork. Moving a headline exchanges its position with the illustration at the same type size. Approval checks headline ink only, so review the illustration and brand separately.</p></details>}
@@ -346,7 +381,7 @@ function App() {
         />
         <details key={i}>
           <summary>
-            {imported ? "Imported draft" : "Factory Droid"} · Source and
+            {custom?"Your copy":imported ? "Imported draft" : "Factory Droid"} · Source and
             revision
           </summary>
           <p>{source.sourceClaim}</p>
@@ -485,12 +520,12 @@ function App() {
           </button>
         </div>
         <footer>
-          <ReadTest images={images} revision={revision} />
+          <ReadTest custom={custom} images={images} revision={revision} />
         </footer>
       </main>
       <dialog id="approval">
         <form method="dialog">
-          <h2>Review Patchwork · {revision}</h2>
+          <h2>Review {company} · {revision}</h2>
           <p>{data.originalBrief}</p>
           <div className="grid">
             {plates.map((p, j) => (
@@ -522,8 +557,7 @@ function App() {
                 checked={ack}
                 onChange={(e) => attest(e.target.checked)}
               />
-              I checked the fictional situation, illustration and developer
-              decision against the original brief.
+              {custom?"I checked both messages and illustrations against my brief.":"I checked the fictional situation, illustration and developer decision against the original brief."}
             </label>
           )}
           <div className="row">

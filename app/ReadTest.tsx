@@ -10,9 +10,11 @@ type Answer = {
 type Phase = "ready" | "first" | "next" | "second" | "questions" | "done";
 
 export function ReadTest({
+  custom=false,
   images,
   revision,
 }: {
+  custom?:boolean;
   images: string[];
   revision: string;
 }) {
@@ -154,7 +156,7 @@ export function ReadTest({
               />
             </label>
             <label>
-              Who chooses whether the fix goes live?
+              {custom?"What did the other side add?":"Who chooses whether the fix goes live?"}
               <textarea
                 disabled={!consent}
                 maxLength={500}

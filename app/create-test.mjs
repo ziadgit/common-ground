@@ -1,0 +1,62 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1440,height:920},reducedMotion:'reduce'})
+ const root=process.argv[2]||'http://127.0.0.1:4173/'
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(e);console.error(e)})
+ p.setDefaultTimeout(15000)
+ const btn=name=>p.getByRole('button',{name,exact:true})
+ const click=name=>btn(name).click()
+ const field=name=>p.getByLabel(name,{exact:true})
+ const snap=async n=>{await p.waitForTimeout(400);await p.screenshot({path:'../evidence/new-'+n+'.jpg',quality:94})}
+ await p.goto(root+'?new')
+ await btn('Build billboard').waitFor()
+ await snap('builder')
+ await click('Start blank')
+ assert(await btn('Build billboard').isDisabled())
+ await field('Brand').fill('Bay Beats')
+ await field('Shared promise').fill('A great night out.')
+ await field('Developer message').fill('Live shows sorted by listening history.')
+ await field('Everyday message').fill('A favorite band is playing next door.')
+ await snap('custom')
+ await click('Build billboard')
+ await snap('billboard')
+ assert.equal(await field('Campaign').evaluate(el=>el.selectedOptions[0].textContent),'My billboard / Bay Beats')
+ assert.equal(await p.locator('.inspection a').count(),0)
+ await p.getByRole('slider').press('End')
+ await snap('everyday')
+ await click('Clear both headlines')
+ await click('Review')
+ await p.locator('#approval input').check()
+ await click('Approve proofs')
+ for(const action of ['Save PNG','Review sheet']){
+  const dl=p.waitForEvent('download')
+  await click(action)
+  const result=await dl
+  assert.equal(await result.failure(),null)
+  assert(!result.suggestedFilename().includes('Patchwork'))
+ }
+ await click('Edit brief')
+ await field('Brand').fill('Night Owl')
+ await click('Update billboard')
+ assert(await btn('Review').isVisible())
+ await field('Campaign').selectOption('0')
+ await p.setViewportSize({width:375,height:812})
+ await snap('mobile')
+ await click('New billboard')
+ await click('Sunshine')
+ await snap('form-mobile')
+ await click('Build billboard')
+ await snap('sun')
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ const shelter=p.waitForEvent('popup')
+ await field('Campaign').selectOption('jazz')
+ const other=await shelter
+ await other.getByText('Midnight Jazz',{exact:true}).waitFor()
+ await other.close()
+ assert.equal(await field('Campaign').evaluate(el=>el.selectedOptions[0].textContent),'My billboard / Sunbreak')
+ assert.deepEqual(errors,[])
+ console.log('Builder, templates, blank inputs, draft switching, PNG, sheet, reset, mobile and shelter navigation passed')
+}finally{await b.close()}

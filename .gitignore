@@ -5,3 +5,4 @@ dist/
 *.webm
 .DS_Store
 evidence/cut/
+workflow/runs/

@@ -8,6 +8,7 @@ const assets = [
   ...readdirSync("dist/ellis").map((f) => "ellis/" + f),
   "sentinel.jpg",
   "droid.txt",
+  ...readdirSync("dist/bakery").map((f) => "bakery/" + f),
   ...readdirSync("dist/site").map((f) => "site/" + f),
   ...readdirSync("dist/assets").map((f) => "assets/" + f),
 ];
