@@ -9,6 +9,7 @@ function renderBoard(
   fallback: () => void,
 ) {
   const n = 48;
+  const card=!!plates[1].canvas.dataset.postcard;
   let update = (next: Plate[]) => {
     plates = next;
   };
@@ -39,13 +40,13 @@ function renderBoard(
         }
       });
     };
-    for (let side = 0; side < 3; side++) {
+    for (let side = 0; side < (card?2:3); side++) {
       const pos: number[] = [],
         uv: number[] = [];
       const pitch = 1200 / n;
       for (let i = 0; i < n; i++) {
         const x = i * pitch - 600,
-          top = side === 2 ? 270 : 176,
+          top = card||side === 2 ? 270 : 176,
           bottom = side === 2 ? 176 : -270;
         const vertices = [
           [x, 0],
@@ -106,22 +107,23 @@ function renderBoard(
     el.replaceChildren(canvas);
     const ctx = canvas.getContext("2d")!;
     draw = (a) => {
+      const top=card?0:188, height=1080-top
       const split = Math.round(25 * (1 - Math.tan((a * Math.PI) / 180)));
       ctx.drawImage(plates[0].canvas, 0, 0);
       for (let x = 0; x < 2400; x += 50) {
         if (split)
-          ctx.drawImage(plates[0].canvas, x, 188, 50, 892, x, 188, split, 892);
+          ctx.drawImage(plates[0].canvas, x, top, 50, height, x, top, split, height);
         if (split < 50)
           ctx.drawImage(
             plates[1].canvas,
             x,
-            188,
+            top,
             50,
-            892,
+            height,
             x + split,
-            188,
+            top,
             50 - split,
-            892,
+            height,
           );
       }
     };

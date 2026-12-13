@@ -25,9 +25,10 @@ function coverage([x,y,z]:number[]){
  }
  return Math.round(count/8)
 }
-export default function Ellis({plates,close}:{plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
+export default function Ellis({plates,close,toggleCard}:{toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
+ const card=!!plates[1].canvas.dataset.postcard
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null)
- const [p,set]=useState(views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
+ const [p,set]=useState(card?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
  const [playing,play]=useState(false)
  const drag=useRef<{x:number,y:number,p:number[]}|null>(null)
  const draw=useRef(()=>{}),state=useRef({p,art})
@@ -105,7 +106,7 @@ export default function Ellis({plates,close}:{plates:{canvas:HTMLCanvasElement}[
    const center=scene.getObjectByName("PanelCenter")!.position
    const panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:textures[0],fog:false}))
    panel.position.copy(center);scene.add(panel)
-   const dual=dualPanel(textures,w,h)
+   const dual=dualPanel(textures,w,h,card)
    dual.position.copy(center);scene.add(dual)
    function blade(text:string,x:number,y:number,z:number){
     const c=document.createElement("canvas");c.width=512;c.height=112
@@ -154,7 +155,7 @@ export default function Ellis({plates,close}:{plates:{canvas:HTMLCanvasElement}[
     <button onClick={()=>{play(false);sweep(55)}}>Everyday</button>
   </div>}
   <div className="row sfViews" onClick={()=>play(false)}>{views.map(v=><button key={v.label} aria-pressed={v.p.every((n,i)=>n===p[i])} onClick={()=>set(v.p)}>{v.label}</button>)}
-  <div className="grow"/>{art>=0&&["Developer","Everyday"].map((label,i)=><button key={label} aria-pressed={art===i} onClick={()=>select(i)}>{label}</button>)}</div>
+  <div className="grow"/><button aria-pressed={card} onClick={toggleCard}>SF postcard</button>{art>=0&&["Developer","Everyday"].map((label,i)=><button key={label} aria-pressed={art===i} onClick={()=>select(i)}>{label}</button>)}</div>
   <div className="axes">{controls.map(([label,min,max,step],i)=><div key={label}><div className="row"><label htmlFor={"sfAxis"+i}>{label}</label><div className="grow"/><output>{p[i]}{i===3?"°":" m"}</output></div>
   <input type="range" id={"sfAxis"+i} min={i===0?south:min} max={i===0?north:max} step={step} value={p[i]} onChange={e=>change(p.map((v,k)=>k===i?+e.target.value:v))}/></div>)}</div>
   <p>{art<0?"Sweep at sign height to see both sides of a proposed ridged panel.":"Flat compares individual designs on the documented format."} Drag to move and rise. North and west are positive.</p>

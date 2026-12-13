@@ -1,3 +1,4 @@
+import {dualPanel} from "./ellisMaterials"
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { useEffect, useRef, useState } from "react";
@@ -54,9 +55,10 @@ export default function Model({
       const sun = new T.DirectionalLight(0xffddac, 2.1);
       sun.position.set(-8, 12, 6);
       scene.add(sun);
+      const card=!!plates[1]?.canvas.dataset.postcard
       const maps = plates.map((p) => {
         const t = new T.CanvasTexture(p.canvas);
-        t.flipY = shelter;
+        t.flipY = shelter||card;
         t.colorSpace = T.SRGBColorSpace;
         t.anisotropy = 4;
         cleanup.push(() => t.dispose());
@@ -65,6 +67,7 @@ export default function Model({
       scene.traverse((obj) => {
         if (!(obj instanceof T.Mesh)) return;
         if (["Developer", "Everyday", "Brand"].includes(obj.name)) {
+          if(card)obj.visible=false
           obj.material.dispose();
           obj.material = new T.MeshBasicMaterial({
             map: maps[+(obj.name === "Everyday")],
@@ -81,6 +84,11 @@ export default function Model({
         const panel=new T.Mesh(new T.PlaneGeometry(2,3),new T.MeshBasicMaterial({map:maps[0]}))
         panel.position.set(0,2.5,.004);scene.add(panel)
         cleanup.push(()=>{panel.geometry.dispose();panel.material.dispose()})
+      }
+      if(card){
+        const faces=dualPanel(maps,12,5.4,true)
+        faces.position.copy(target);scene.add(faces)
+        cleanup.push(()=>faces.traverse(m=>{if(m instanceof T.Mesh){m.geometry.dispose();m.material.dispose()}}))
       }
       if(!shelter)target.y -= 1.1;
       let last = position;

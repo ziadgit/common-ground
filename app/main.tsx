@@ -1,3 +1,4 @@
+import {postcard,greeting} from "./postcard"
 import Ellis from "./Ellis"
 import {coverage,percentage} from "./sightline";
 import Jazz from "./Jazz";
@@ -37,6 +38,9 @@ import Street from "./Street";
 
 function App() {
   const [i, select] = useState(location.hash === "#appointment" ? 1 : 0);
+  const [cards,setCards]=useState<Record<number,{active:boolean,text:string,right:boolean}>>(()=>new URLSearchParams(location.search).has("postcard")?{[i]:{active:true,text:greeting,right:true}}:{})
+  const card=cards[i]??{active:false,text:greeting,right:true}
+  const quiet=card.active
   const [drafts, save] = useState(cases);
   const [sources, store] = useState<Source[]>(factory.campaigns);
   const [initial, remember] = useState(cases);
@@ -48,20 +52,31 @@ function App() {
   const [signed, sign] = useState("");
   const [reason, explain] = useState("");
   const [view, focus] = useState("Both");
-  const data = drafts[i],
+  const data = quiet?{...drafts[i],humanHeadline:card.text}:drafts[i],
     source = sources[i];
   const imported = i >= cases.length;
+  function shareMode(active:boolean){
+    const url=new URL(location.href)
+    if(active)url.searchParams.set("postcard","1");else url.searchParams.delete("postcard")
+    history.replaceState(null,"",url)
+  }
+  function toggleCard(){
+    setCards({...cards,[i]:{...card,active:!quiet}})
+    shareMode(!quiet);approve(false);walk(45)
+    if(view==="Developer")focus("Everyday")
+  }
   function choose(n: number) {
+    shareMode(!!cards[n]?.active)
     select(n);
     history.replaceState(null, "", n === 1 ? "#appointment" : "#checkout");
-    walk(-45, true);
+    walk(cards[n]?.active?45:-45, true);
     approve(false);
     focus("Both");
     explain("");
   }
   function request() {
     const message =
-      "Revise only the everyday headline under 55 characters. Preserve originalBrief and the technical headline exactly. Return one complete JSON object. Reviewer feedback: " +
+      (quiet?"Write a warm note to San Francisco without product or company copy. ":"")+"Revise only the everyday headline under 55 characters. Preserve originalBrief and the technical headline exactly. Return one complete JSON object. Reviewer feedback: " +
       reason +
       "\n" +
       JSON.stringify({
@@ -87,12 +102,15 @@ function App() {
   const [inspection,inspect]=useState(!location.search.includes("studio"))
   const [showMask,mask]=useState(false)
   const [layouts,layout]=useState<Record<number,boolean[]>>({})
-  const swaps=layouts[i]??[false,false]
+  const normal=layouts[i]??[false,false]
+  const swaps=quiet?[normal[0],card.right]:normal
   function reposition(side:number){
-    layout({...layouts,[i]:swaps.map((v,j)=>side===j?!v:side===2?true:v)})
+    const next=swaps.map((v,j)=>side===j?!v:side===2?true:v)
+    layout({...layouts,[i]:[next[0],quiet?normal[1]:next[1]]})
+    if(quiet)setCards({...cards,[i]:{...card,right:next[1]}})
     approve(false)
   }
-  const [angle, set] = useState(-45);
+  const [angle, set] = useState(quiet?45:-45);
   const [ok, approve] = useState(false);
   const [ready, loaded] = useState(false);
   const frame = useRef(0);
@@ -126,8 +144,8 @@ function App() {
     [swaps[0],data.technicalHeadline, data.id, data.sharedLine, ready],
   );
   const human = useMemo(
-    () => proof(data, true,swaps[1]),
-    [swaps[1],data.humanHeadline, data.id, data.sharedLine, ready],
+    () => quiet?postcard(data.humanHeadline,swaps[1]):proof(data, true,swaps[1]),
+    [quiet,swaps[1],data.humanHeadline, data.id, data.sharedLine, ready],
   );
   const plates = useMemo(() => [dev, human], [dev, human]);
   const images = useMemo(
@@ -137,7 +155,7 @@ function App() {
   const hits=plates.map((p,j)=>coverage(p.columns,j,j?45:-45))
   const live=plates.map((p,j)=>coverage(p.columns,j,angle))
   const obscured=inspection&&hits.some(n=>n!==0)
-  const revision = Array.from(JSON.stringify(data)+(inspection?"|post":"")+(swaps.some(Boolean)?JSON.stringify(swaps):""))
+  const revision = Array.from(JSON.stringify(data)+(quiet?"|postcard":"")+(inspection?"|post":"")+(swaps.some(Boolean)?JSON.stringify(swaps):""))
     .reduce(
       (a, b) => Math.imul(a ^ b.charCodeAt(0), 16777619) >>> 0,
       2166136261,
@@ -145,7 +163,8 @@ function App() {
     .toString(16)
     .toUpperCase();
   function change(d: typeof data) {
-    save(drafts.map((x, j) => (j === i ? d : x)));
+    if(quiet)setCards({...cards,[i]:{...card,text:d.humanHeadline}})
+    save(drafts.map((x, j) => (j === i ? (quiet?{...d,humanHeadline:x.humanHeadline}:d) : x)));
     approve(false);
   }
   function download() {
@@ -215,11 +234,11 @@ function App() {
         </div>
         <div className="grow" />
         <Receipt proof={{
-          title:"Patchwork / "+data.name,revision,
+          title:"Patchwork / "+data.name+(quiet?" · SF postcard":""),revision,
           state:invalid?"Needs revision":ok?"Approved locally":"Ready for review",
           copy:[data.technicalHeadline,data.humanHeadline],
           checks:hits.map((n,j)=>(j?"Everyday · +45°":"Developer · −45°")+" · "+(plates[j].overflow?"Check copy length":inspection?percentage(n):"Post disabled")),
-          next:blocked?"Revise the rejected headline.":plates.some(p=>p.overflow)?"Shorten the copy to fit.":obscured?"Move the obstructed headlines and recheck both endpoints.":ok?"Export the approved artwork.":"Review both illustrations and the shared promise."
+          next:blocked?"Revise the rejected headline.":plates.some(p=>p.overflow)?"Shorten the copy to fit.":obscured?"Move the obstructed headlines and recheck both endpoints.":ok?"Export the approved artwork." :quiet?"Review the local greeting and developer claim.":"Review both illustrations and the shared promise."
         }}/>
         <button
           onClick={() => document.querySelector("main")?.scrollIntoView()}
@@ -234,8 +253,9 @@ function App() {
       </header>
       <section className={(full?"full ":"")+(sf?"sf":"")}>
         {sf&&<div className="photoBase"><img src="/sentinel.jpg" alt="Columbus Tower at blue hour in San Francisco"/></div>}
-        <Street obstruction={inspection} highlighted={showMask} capture={capture} plates={plates} angle={angle} />
+        <Street key={String(quiet)} obstruction={inspection} highlighted={showMask} capture={capture} plates={plates} angle={angle} />
         <button className="photoToggle" aria-pressed={sf} onClick={()=>{photograph(!sf);siteUrl(!sf,inspection)}}>{sf?"Studio street":"SF photo"}</button>
+        <button className="cardToggle" aria-pressed={quiet} onClick={toggleCard}>SF postcard</button>
         <button className="modelBtn" onClick={() => show(true)}>
           3D model
         </button>
@@ -297,13 +317,14 @@ function App() {
       <a href="?obstruction">Bus shelter ↗</a>
       </div>}
       <main>
+        {quiet&&<p className="cardNote">SF postcard · Only the logo appears on the everyday side. Edit the greeting below or turn off SF postcard to restore your original copy.</p>}
         {sf&&<p className="photoNote">San Francisco · Sentinel Building, 916 Kearny Street. The photograph stays fixed. Viewing angles and obstruction measurements refer to the simulated installation. Exports use the studio street.</p>}
         <div className="row">
           <h1>Campaign proofs</h1>
           <span>Concept work</span>
           <div className="grow" />
 
-          <button onClick={() => {change(initial[i]);layout({...layouts,[i]:[false,false]})}}>
+          <button onClick={() => {save(drafts.map((x,j)=>i===j?initial[i]:x));setCards({...cards,[i]:{active:false,text:greeting,right:true}});shareMode(false);approve(false);layout({...layouts,[i]:[false,false]})}}>
             <RotateCcw />
             Reset
           </button>
@@ -403,7 +424,8 @@ function App() {
                       {j ? <Store /> : <Code2 />}
                       {j ? "Everyday" : "Developer"} face
                     </h2>
-                    {inspection&&<div className="row proofCheck"><code>{j?"+45°":"−45°"} · {percentage(hits[j])}</code><div className="grow"/><button onClick={()=>reposition(j)}>{swaps[j]?"Restore layout":"Move headline right"}</button></div>}
+                    {j===1&&<button className="cardChoice" aria-pressed={quiet} onClick={toggleCard}>{quiet?"Restore everyday story":"Try SF postcard · Logo only"}</button>}
+                    {inspection&&<div className="row proofCheck"><code>{j?"+45°":"−45°"} · {percentage(hits[j])}</code><div className="grow"/><button onClick={()=>reposition(j)}>{quiet&&j&&swaps[j]?"Move headline left":swaps[j]?"Restore layout":"Move headline right"}</button></div>}
                     <div
                       ref={(el) => {
                         el?.replaceChildren(canvas);
@@ -485,7 +507,7 @@ function App() {
               ? "Revise the rejected headline before approval."
               : invalid
                 ? "Fix headline length before approval."
-                : "Confirm both headlines match the brief. The scene is fictional. Approval stays in this tab and resets after edits."}
+                : quiet?"Confirm the developer claim and the logo-only greeting to San Francisco. Approval stays in this tab.": "Confirm both headlines match the brief. The scene is fictional. Approval stays in this tab and resets after edits."}
           </p>
           {risky && (
             <strong role="alert">
@@ -520,7 +542,7 @@ function App() {
           </div>
         </form>
       </dialog>
-      {ellis&&ready&&<Ellis plates={plates} close={()=>visit(false)}/>}
+      {ellis&&ready&&<Ellis key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)}/>}
       {model && <Model obstruction={inspection} plates={plates} close={() => show(false)} />}
     </>
   );

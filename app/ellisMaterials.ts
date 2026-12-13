@@ -54,11 +54,11 @@ export async function dress(block:T.Group){
 
 // Two physical sloping facets per pitch. Each poster contributes the same
 // horizontal interval to its own facet. The brand stays on a flat band.
-export function dualPanel(maps:T.Texture[],width:number,height:number){
+export function dualPanel(maps:T.Texture[],width:number,height:number,card=false){
  const group=new T.Group(),pitch=width/48
- for(let side=0;side<3;side++){
+ for(let side=0;side<(card?2:3);side++){
   const pos:number[]=[],uv:number[]=[]
-  const split=.95-188/1200
+  const split=card?1:.95-188/1200
   for(let i=0;i<48;i++){
    for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){
     const t=side===2?u:(side+u)/2

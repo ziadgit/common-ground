@@ -17,6 +17,14 @@ One street post can hide a different word from each end of the sidewalk. Common 
 | --- | --- |
 | ![Developer proof with the obstruction](evidence/dual-first.jpg) | ![Everyday headline clear while the bouquet remains partially obscured](evidence/dual-fixed.jpg) |
 
+## A quieter everyday face
+
+[SF postcard in the studio](https://common-ground-patchwork.vercel.app/?postcard) · [See it on the Ellis wall](https://common-ground-patchwork.vercel.app/?ellis&postcard)
+
+“San Francisco, you look good in fog.” The postcard pairs an original Golden Gate illustration with a small Patchwork symbol. It leaves out the wordmark and product copy. This optional art direction extends the ridges through the usual brand strip so each side controls the full panel. The developer artwork stays intact. The other everyday story and the greeting retain their own edits for the session. Switching resets local approval.
+
+![SF postcard on the everyday side](evidence/postcard-studio.jpg)
+
 ## A real billboard site in San Francisco
 
 [Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Choose **Play sweep** to move the camera around the proposed 48-ridge panel at sign height. The two live campaign images occupy opposite faces and mix in the middle. The **Flat** toggle compares individual designs in the documented format. You can edit in the studio and reopen **SF block · 3D**.
@@ -103,6 +111,7 @@ node obstruction-test.mjs http://127.0.0.1:4173/
 node reading.mjs
 node photo.mjs
 node ellis-test.mjs
+node postcard-test.mjs
 node board-test.mjs
 ```
 
