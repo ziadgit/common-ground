@@ -28,7 +28,7 @@ function coverage([x,y,z]:number[]){
 export default function Ellis({plates,close,toggleCard,create}:{create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
  const card=!!plates[1].canvas.dataset.postcard
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null)
- const [p,set]=useState(card?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
+ const [p,set]=useState(card&&!location.search.includes("intersection")?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
  const [playing,play]=useState(false)
  const drag=useRef<{x:number,y:number,p:number[]}|null>(null)
  const draw=useRef(()=>{}),state=useRef({p,art})

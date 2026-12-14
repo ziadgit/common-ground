@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 const assets = [
   "index.html",
+  ...readdirSync("dist/intro").map(f=>"intro/"+f),
   "corner.glb",
   "ellis.glb",
   ...readdirSync("dist/ellis").map((f) => "ellis/" + f),

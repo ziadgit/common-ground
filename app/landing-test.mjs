@@ -6,6 +6,11 @@ try{
  for(const width of [1440,390]){
   const p=await browser.newPage({viewport:{width,height:900}})
   await p.goto(root)
+  await p.waitForTimeout(600);await p.screenshot({path:'/private/tmp/cg-intro-'+width+'.jpg'})
+  for(const label of ['See both sides','Check the view','Explore Ellis']) {
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await p.getByRole('button',{name:new RegExp(label)}).click()
+  }
   const d=p.locator('dialog.ellis')
   await d.getByText('0% behind corner roof').waitFor()
   await p.waitForTimeout(700)

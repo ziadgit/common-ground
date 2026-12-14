@@ -1,8 +1,8 @@
 # Common Ground
 
-**[Live demo · Ellis & Larkin, San Francisco](https://common-ground-patchwork.vercel.app/?ellis) · [Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app/#checkout) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
+**[Start the demo](https://common-ground-patchwork.vercel.app/) · [Ellis & Larkin, San Francisco](https://common-ground-patchwork.vercel.app/?ellis) · [Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app/#checkout) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
 
-Start at **Ellis & Larkin**, a 3D reconstruction of a real San Francisco billboard site. Choose **South curb** to see the roof block the sign, then **Play sweep** to reveal both messages. Select **Open studio** to edit them.
+The three-slide introduction shows the intersection, both faces of the billboard and the obstructed view. Choose **Skip to 3D** to go straight to **Ellis & Larkin**, a 3D reconstruction of a real San Francisco billboard site. Choose **South curb** to see the roof block the sign, then **Play sweep** to reveal both messages. Select **Open studio** to edit them.
 
 [![Ellis and Larkin intersection in the live 3D demo](evidence/ellis-start.jpg)](https://common-ground-patchwork.vercel.app/?ellis)
 

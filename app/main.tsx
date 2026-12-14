@@ -1,3 +1,4 @@
+import Intro from "./Intro"
 import {Create} from "./Create"
 import {bakery} from "./Bakery"
 import batch from "./bakery.json"
@@ -591,7 +592,14 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).has("obstruction")?<Jazz/>:<App />);
+function Entry(){
+  const [intro,show]=useState(!location.search&&!location.hash)
+  return intro?<Intro enter={mode=>{
+    history.replaceState(null,"","?"+mode+(mode==="ellis"?"&postcard&intersection":""))
+    show(false)
+  }}/>:<App/>
+}
+createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).has("obstruction")?<Jazz/>:<Entry />);
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("/sw.js")
