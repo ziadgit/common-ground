@@ -1,6 +1,10 @@
 # Common Ground
 
-**[Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app) · [Explore Ellis & Larkin in 3D](https://common-ground-patchwork.vercel.app/?ellis) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
+**[Live demo · Ellis & Larkin, San Francisco](https://common-ground-patchwork.vercel.app/?ellis) · [Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app/#checkout) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
+
+Start at **Ellis & Larkin**, a 3D reconstruction of a real San Francisco billboard site. Choose **South curb** to see the roof block the sign, then **Play sweep** to reveal both messages. Select **Open studio** to edit them.
+
+[![Ellis and Larkin intersection in the live 3D demo](evidence/ellis-start.jpg)](https://common-ground-patchwork.vercel.app/?ellis)
 
 One street post can hide a different word from each end of the sidewalk. Common Ground lets outdoor designers catch that problem before printing, move the affected copy, and take a specific revision into human review.
 
@@ -74,7 +78,7 @@ Built for [Sleigh the Backlog](https://community.vercel.com/hackathons/sleigh-th
 | **Vercel Board** | We created and claimed three project-specific tasks through the CLI. We recorded the rejected claim, attached the Droid output, camera manifest, site proofs and independent results, then put the work on hold for owner review. | [Public-safe checkout history](app/board.json) · [Jazz history](app/jazz-board.json) · [Snapshot tool](board-snapshot.mjs) · walkthrough 1:24 |
 | **Factory Primitives** | Factory Droid Exec drafted and critiqued campaign copy. The TypeScript SDK audited the bakery proof. A separate Droid run wrote a standalone Pillow checker. We ran it locally against the browser’s exported alpha images and Blender masks. | [Prompt](evidence/prompt.txt) · [Droid response](evidence/droid.txt) · [Checker source](tools/check-proof.py) · [Report](evidence/jazz/proof.json) · 0:50, 1:43 and 2:13 |
 | **UI SDK** | React Slider drives the angle and movable concert date. Tabs select proof editors and camera approaches. Dialog manages focus in the Board history. Chrome automation used these labeled controls to revise just one face and stop at approval. | [Studio](app/main.tsx) · [Shelter](app/Jazz.tsx) · [Handoff](app/Receipt.tsx) · [Agent test](app/handoff.mjs) · 0:35 and 0:57 |
-| **Vercel deployment** | Vercel serves a Vite production build from app/. All poster rendering, measurements, local approvals and exports run in the browser. | [Deployment](https://common-ground-patchwork.vercel.app) · [Configuration](app/vercel.json) |
+| **Vercel deployment** | Vercel serves a Vite production build from app/. All poster rendering, measurements, local approvals and exports run in the browser. | [Deployment](https://common-ground-patchwork.vercel.app/#checkout) · [Configuration](app/vercel.json) |
 
 Open **Handoff** in the studio header. **Current proof** shows your local revision, copy, measured coverage and next step. Download a review note to pass those results to a teammate. The other tabs show saved Board tasks. Jump to the [checkout history](https://common-ground-patchwork.vercel.app/?handoff) or [shelter history](https://common-ground-patchwork.vercel.app/?obstruction&handoff). Download the original Droid response, camera manifest or independent proof from the corresponding history.
 

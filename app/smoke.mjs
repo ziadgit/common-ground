@@ -14,7 +14,7 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") console.log(m.text());
   });
-  await page.goto(process.argv[2] || "http://127.0.0.1:5173");
+  await page.goto(new URL("#checkout",process.argv[2] || "http://127.0.0.1:5173").href);
   await page.waitForSelector("article canvas", { timeout: 12000 });
   await page.evaluate(() => document.fonts.ready);
   const snap = async (name) => {

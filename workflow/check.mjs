@@ -18,7 +18,7 @@ export async function check(d){
    await p.locator('article').first().scrollIntoViewIfNeeded()
    await p.locator('main .grid').last().screenshot({path:file(name+'.jpg'),quality:94})
   }
-  await p.goto('https://common-ground-patchwork.vercel.app/')
+  await p.goto('https://common-ground-patchwork.vercel.app/#checkout')
   await p.evaluate(()=>document.fonts.ready)
   await p.getByText('Import a campaign',{exact:true}).click()
   await p.getByLabel('Campaign JSON').fill(JSON.stringify(d))

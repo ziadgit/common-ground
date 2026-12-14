@@ -6,7 +6,7 @@ const b = await chromium.launch({
 });
 try {
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await p.goto(process.argv[2] || "http://127.0.0.1:4173/");
+  await p.goto(new URL("#checkout",process.argv[2] || "http://127.0.0.1:4173/").href);
   const click = (name) => p.getByRole("button", { name, exact: true }).click();
   await click("Test readability");
   await click("Show first poster");

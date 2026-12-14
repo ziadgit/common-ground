@@ -45,7 +45,7 @@ function App() {
   const [making,make]=useState<"new"|"edit"|null>(new URLSearchParams(location.search).has("new")?"new":null)
   function closeMaker(){
     make(null)
-    const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u)
+    const u=new URL(location.href);u.searchParams.delete('new');if(!u.search&&!u.hash)u.hash='checkout';history.replaceState(null,'',u)
   }
   const [i, select] = useState(new URLSearchParams(location.search).has("bakery")?batchIndex:location.hash === "#appointment" ? 1 : 0);
   const [cards,setCards]=useState<Record<number,{active:boolean,text:string,right:boolean}>>(()=>new URLSearchParams(location.search).has("postcard")?{[i]:{active:true,text:greeting,right:true}}:{})
@@ -141,7 +141,17 @@ function App() {
   const [ok, approve] = useState(false);
   const [ready, loaded] = useState(false);
   const frame = useRef(0);
-  const [ellis,visit]=useState(new URLSearchParams(location.search).has("ellis"))
+  const [ellis,setEllis]=useState(()=>new URLSearchParams(location.search).has("ellis") || (!location.search && !location.hash))
+  function visit(open:boolean) {
+    const url=new URL(location.href)
+    if(open) url.searchParams.set("ellis","1")
+    else {
+      url.searchParams.delete("ellis")
+      if(!url.hash) url.hash="checkout"
+    }
+    history.replaceState(null,"",url)
+    setEllis(open)
+  }
   const [model, show] = useState(false);
   const [full, expand] = useState(false);
   useEffect(() => {
@@ -576,7 +586,7 @@ function App() {
           </div>
         </form>
       </dialog>
-      {ellis&&ready&&<Ellis key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)}/>}
+      {ellis&&ready&&<Ellis key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)} create={()=>{visit(false);make("new")}}/>}
       {model && <Model obstruction={inspection} plates={plates} close={() => show(false)} />}
     </>
   );

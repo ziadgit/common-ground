@@ -5,7 +5,7 @@ try{
 const p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',recordVideo:{dir:'../evidence',size:{width:1440,height:900}}})
 p.setDefaultTimeout(15000)
 p.on('pageerror',console.error)
-await p.goto(process.argv[2]||'http://127.0.0.1:4173/')
+await p.goto(new URL("#checkout",process.argv[2]||'http://127.0.0.1:4173/').href)
 const btn=name=>p.getByRole('button',{name,exact:true})
 const snap=async name=>{await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);await p.screenshot({path:'../evidence/dual-'+name+'.jpg',quality:94})}
 await p.locator('.streetPost').waitFor()

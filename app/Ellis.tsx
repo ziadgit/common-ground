@@ -25,7 +25,7 @@ function coverage([x,y,z]:number[]){
  }
  return Math.round(count/8)
 }
-export default function Ellis({plates,close,toggleCard}:{toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
+export default function Ellis({plates,close,toggleCard,create}:{create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
  const card=!!plates[1].canvas.dataset.postcard
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null)
  const [p,set]=useState(card?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
@@ -141,6 +141,7 @@ export default function Ellis({plates,close,toggleCard}:{toggleCard:()=>void,pla
   <div className="row"><div><code>SAN FRANCISCO · 001149 · SIMULATION</code><h2>Ellis &amp; Larkin</h2></div><div className="grow"/>
   <div className="format" onClick={()=>play(false)}><button aria-pressed={art===-1} onClick={()=>select(-1)}>Dual view</button><button aria-pressed={art!==-1} onClick={()=>select(0)}>Flat</button></div>
   <button aria-label="Close SF block" onClick={close}><X/></button></div>
+  <div className="ellisEntry"><span>San Francisco · 3D reconstruction</span><button onClick={close}>Open studio</button><button onClick={create}>New billboard</button></div>
   <div className="stage" ref={host} tabIndex={0} aria-label="Drag to move along Larkin and adjust eye height"
     onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,p}}}
     onLostPointerCapture={()=>drag.current=null}

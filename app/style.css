@@ -799,3 +799,8 @@ header .choose select{max-width:260px}.inspection{flex-wrap:wrap}
 .makeFoot{border-top:1px solid #ffffff21;padding-top:15px}.makeFoot p{margin:0}.makeFoot button{flex-shrink:0}
 @media(max-width:980px){header .choose select{max-width:none}.createButton{order:4}.choose{flex:1;min-width:170px}.inspection .obLink{order:2}}
 @media(max-width:740px){.creator{padding:15px}.creator .makeGrid{grid-template-columns:1fr;gap:4px;margin:15px 0}.creator .templates button{font-size:11px;padding:8px}.creator label{margin-bottom:10px}.creator label input{font-size:16px}.proofMini{grid-template-columns:1fr 1fr;gap:6px}.proofMini code{font-size:9px}.makeFoot p{font-size:11px}.makeFoot{position:sticky;bottom:-15px;background:#151920;padding:10px 0}.createButton{order:6;padding-inline:10px}.choose{flex:1 0 60%}.creator h2{font-size:22px}.creator button svg{display:block}.inspection .obLink{order:0}}
+
+.ellisEntry{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px;color:#c9cbd0}
+.ellisEntry span{margin-right:auto}
+.ellisEntry button:last-child{background:#ff783e;color:#18191b}
+@media(max-width:620px){.ellisEntry span{display:none}.ellisEntry button{flex:1}}

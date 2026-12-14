@@ -12,7 +12,7 @@ try {
   page.setDefaultTimeout(25000);
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.toString()));
-  await page.goto(process.argv[2] || "http://127.0.0.1:4173/");
+  await page.goto(new URL("#checkout",process.argv[2] || "http://127.0.0.1:4173/").href);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await page.context().setOffline(true);
   await page.reload();

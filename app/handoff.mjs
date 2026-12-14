@@ -11,7 +11,7 @@ try {
   });
   p.setDefaultTimeout(9000);
   p.on("pageerror", console.error);
-  await p.goto(process.argv[2] || "http://127.0.0.1:5173");
+  await p.goto(new URL("#checkout",process.argv[2] || "http://127.0.0.1:5173").href);
   await p.getByText("Import a campaign").click();
   await p.getByLabel("Campaign JSON").fill("{}");
   await p.getByText("Import draft").click();

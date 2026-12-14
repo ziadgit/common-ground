@@ -9,7 +9,7 @@ try{
  p.setDefaultTimeout(18000)
  const snap=async name=>{await p.waitForTimeout(440);await p.screenshot({path:'../evidence/postcard-'+name+'.jpg',quality:95})}
  const btn=name=>p.getByRole('button',{name,exact:true})
- await p.goto(root);await p.evaluate(()=>document.fonts.ready)
+ await p.goto(new URL("#checkout",root).href);await p.evaluate(()=>document.fonts.ready)
  const left=()=>p.locator('article canvas').first().evaluate(c=>c.toDataURL())
  const right=p.getByLabel('Everyday headline',{exact:true})
  await right.fill('A checkout link for Maya.')

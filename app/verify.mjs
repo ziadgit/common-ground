@@ -11,7 +11,7 @@ try {
     if (m.type() === "error") console.log(m.text());
   });
   const url = process.argv[2] || "http://127.0.0.1:5173/";
-  await p.goto(url);
+  await p.goto(new URL("#checkout",url).href);
   await p.getByText("3D model").click();
   await p.locator(".stage canvas").waitFor();
   await p.waitForFunction(
