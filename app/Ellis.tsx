@@ -26,7 +26,7 @@ function coverage([x,y,z]:number[]){
  }
  return Math.round(count/8)
 }
-export default function Ellis({plates,close,toggleCard,create,facade}:{facade:boolean,create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
+export default function Ellis({plates,close,toggleCard,create,facade,replay}:{replay:()=>void,facade:boolean,create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
  const card=!!plates[1].canvas.dataset.postcard
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null)
  const [p,set]=useState(facade?views[3].p:card&&!location.search.includes("intersection")&&!location.search.includes("ellis=1")?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
@@ -139,7 +139,7 @@ export default function Ellis({plates,close,toggleCard,create,facade}:{facade:bo
   return ()=>{cancelled=true;clean.forEach(f=>f())}
  },[])
  return <dialog className="model ellis" ref={dialog} onCancel={close} aria-label="Ellis and Larkin street review">
-  <SiteNav studio={close} create={create}/>
+  <SiteNav replay={()=>{play(false);replay()}} studio={close} create={create}/>
   <div className="sceneFrame">
   <div className="row"><div><code>SAN FRANCISCO · 001149 · SIMULATION</code><h2>Ellis &amp; Larkin</h2></div><div className="grow"/>
   <div className="format" onClick={()=>play(false)}><button aria-pressed={art===-1} onClick={()=>select(-1)}>Dual view</button><button aria-pressed={art!==-1} onClick={()=>select(0)}>Flat</button></div>

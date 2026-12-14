@@ -1,4 +1,4 @@
-import Intro from "./Intro"
+import Intro,{Replay} from "./Intro"
 import {Create} from "./Create"
 import {bakery} from "./Bakery"
 import batch from "./bakery.json"
@@ -43,6 +43,7 @@ import Street from "./Street";
 const catalog:Campaign[]=[...cases,bakery]
 const batchIndex=cases.length
 function App() {
+  const [replaying,replay]=useState(false)
   const [making,make]=useState<"new"|"edit"|null>(new URLSearchParams(location.search).has("new")?"new":null)
   function closeMaker(){
     make(null)
@@ -254,6 +255,7 @@ function App() {
           </svg>
           Common Ground
         </div>
+        <button className="introTrigger" onClick={()=>replay(true)}>Intro</button>
         <button className="createButton" onClick={()=>make("new")}><span aria-hidden="true">+</span>New billboard</button>
         <div className="choose">
           <select
@@ -593,7 +595,13 @@ function App() {
           </div>
         </form>
       </dialog>
-      {ellis&&ready&&<Ellis facade={facade} key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)} create={()=>{visit(false);make("new")}}/>}
+      {ellis&&ready&&<Ellis replay={()=>replay(true)} facade={facade} key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)} create={()=>{visit(false);make("new")}}/>}
+      {replaying&&<Replay back={()=>replay(false)} enter={mode=>{
+        replay(false)
+        if(mode==="ellis"){if(!ellis)visit(true);return}
+        if(ellis)visit(false)
+        if(mode==="new")make("new")
+      }}/>}
       {model && <Model explore={()=>{show(false);visit(true)}} obstruction={inspection} plates={plates} close={() => show(false)} />}
     </>
   );

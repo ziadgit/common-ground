@@ -830,3 +830,14 @@ dialog.ellis{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;mar
 .intro .workspaceNav .skipScene{margin-right:auto}
 }
 @media(max-width:355px){.workspaceNav i{display:none}.workspaceNav strong{font-size:13px}}
+dialog.introReplay{inset:0;margin:0;padding:0;border:none;border-radius:0;background:#0e1013;width:100%;height:100dvh;max-height:none;max-width:none;overscroll-behavior:contain}
+.introTrigger{color:#ffac89}
+@media(max-width:465px){
+.studioNav .introTrigger{order:5}
+.studioNav .choose{flex:1 1 40%;min-width:0}
+.ellis .workspaceNav{gap:4px}
+.ellis .workspaceNav button{padding-inline:5px}
+.ellis .workspaceNav strong{font-size:14px;letter-spacing:-.65px}
+.ellis .workspaceNav i{display:none}
+}
+@media(max-width:365px){.ellis .workspaceNav strong{width:60px;line-height:1}}
