@@ -1,3 +1,4 @@
+import SiteNav from "./SiteNav"
 import {dress,dualPanel} from "./ellisMaterials"
 import * as T from "three"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
@@ -137,11 +138,12 @@ export default function Ellis({plates,close,toggleCard,create,facade}:{facade:bo
   start().catch(()=>status("3D unavailable. Close this view to use the studio proofs."))
   return ()=>{cancelled=true;clean.forEach(f=>f())}
  },[])
- return <dialog className="model ellis" ref={dialog} onCancel={close}>
+ return <dialog className="model ellis" ref={dialog} onCancel={close} aria-label="Ellis and Larkin street review">
+  <SiteNav studio={close} create={create}/>
+  <div className="sceneFrame">
   <div className="row"><div><code>SAN FRANCISCO · 001149 · SIMULATION</code><h2>Ellis &amp; Larkin</h2></div><div className="grow"/>
   <div className="format" onClick={()=>play(false)}><button aria-pressed={art===-1} onClick={()=>select(-1)}>Dual view</button><button aria-pressed={art!==-1} onClick={()=>select(0)}>Flat</button></div>
   <button aria-label="Close SF block" onClick={close}><X/></button></div>
-  <div className="ellisEntry"><span>San Francisco · 3D reconstruction</span><button onClick={close}>Open studio</button><button onClick={create}>New billboard</button></div>
   <div className="stage" ref={host} tabIndex={0} aria-label="Drag to move along Larkin and adjust eye height"
     onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,p}}}
     onLostPointerCapture={()=>drag.current=null}
@@ -162,5 +164,6 @@ export default function Ellis({plates,close,toggleCard,create,facade}:{facade:bo
   <p>{art<0?"Sweep at sign height to see both sides of a proposed ridged panel.":"Flat compares individual designs on the documented format."} Drag to move and rise. North and west are positive.</p>
   <p>710 Ellis facade and sampled textures adapted from <a href="https://commons.wikimedia.org/wiki/File:Automobile_accident_at_Ellis_and_Larkin_Street,_San_Francisco.jpg" target="_blank" rel="noreferrer">Archcast, 2006</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> · Other surfaces from <a href="https://polyhaven.com/textures" target="_blank" rel="noreferrer">Poly Haven</a>.</p>
   <p><a href="https://cco.my.salesforce-sites.com/slickspdf?ids=169980" target="_blank" rel="noreferrer">Operator sheet</a> · <a href="https://data.sf.gov/d/ynuv-fyni" target="_blank" rel="noreferrer">DataSF buildings</a> · <a href="https://data.sf.gov/d/3psu-pn9h" target="_blank" rel="noreferrer">Street lines</a> · Approximate reconstruction. Mount center estimated at 18.2 m. 800 samples test panel area against the low roof only. Details are illustrative. Studio approval is separate.</p>
+  </div>
  </dialog>
 }

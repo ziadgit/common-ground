@@ -1,3 +1,4 @@
+import SiteNav from "./SiteNav"
 import {useEffect,useState} from "react"
 import "./intro.css"
 const frames=[
@@ -19,7 +20,7 @@ export default function Intro({enter}:{enter:(mode:string)=>void}){
   return ()=>window.removeEventListener("keydown",key)
  })
  return <main className="intro">
-  <nav><strong><i/>Common Ground</strong><button onClick={()=>enter("new")}>New billboard</button><button onClick={()=>enter("ellis")}>Skip to 3D ↗</button></nav>
+  <SiteNav studio={()=>enter("checkout")} create={()=>enter("new")} skip={()=>enter("ellis")}/>
   <article aria-live="polite" key={i}>
    <div className="reel">{(i===1?["ellis0","ellis43"]:[i?"curb":"junction"]).map((src,k)=><img key={src} src={"/intro/"+src+".jpg"} alt={i===1?k?"San Francisco postcard":"Developer message":place}/>)}
    <small>SF   /   {place}   ·   Simulation</small></div>

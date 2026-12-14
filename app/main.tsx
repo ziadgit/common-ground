@@ -245,7 +245,7 @@ function App() {
   }
   return (
     <>
-      <header>
+      <header className="studioNav">
         <div className="brand">
           <svg width="34" height="32" viewBox="0 0 34 32" fill="#ff602d">
             {[1, 12, 23].map((x) => (
@@ -601,7 +601,7 @@ function App() {
 function Entry(){
   const [intro,show]=useState(!location.search&&!location.hash)
   return intro?<Intro enter={mode=>{
-    history.replaceState(null,"","?"+mode+(mode==="ellis"?"&postcard&intersection":""))
+    history.replaceState(null,"",mode==="checkout"?"#checkout":"?"+mode+(mode==="ellis"?"&postcard&intersection":""))
     show(false)
   }}/>:<App/>
 }
