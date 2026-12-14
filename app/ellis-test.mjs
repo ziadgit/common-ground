@@ -30,7 +30,7 @@ try{
  await snap('mobile')
  assert(await d.evaluate(el=>el.scrollWidth<=el.clientWidth))
  await click('Close SF block')
- await p.getByText('SF block · 3D').click()
+ await p.getByText('Explore SF in 3D').click()
  await d.locator('canvas').waitFor()
  console.log('SF block opened again')
 }finally{await b.close()}

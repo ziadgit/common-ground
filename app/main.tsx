@@ -143,10 +143,12 @@ function App() {
   const [ready, loaded] = useState(false);
   const frame = useRef(0);
   const [ellis,setEllis]=useState(()=>new URLSearchParams(location.search).has("ellis") || (!location.search && !location.hash))
+  const [facade,setFacade]=useState(false)
   function visit(open:boolean) {
     const url=new URL(location.href)
     if(open) url.searchParams.set("ellis","1")
     else {
+      setFacade(false)
       url.searchParams.delete("ellis")
       if(!url.hash) url.hash="checkout"
     }
@@ -292,12 +294,10 @@ function App() {
       <section className={(full?"full ":"")+(sf?"sf":"")}>
         {sf&&<div className="photoBase"><img src="/sentinel.jpg" alt="Columbus Tower at blue hour in San Francisco"/></div>}
         <Street key={String(quiet)} obstruction={inspection} highlighted={showMask} capture={capture} plates={plates} angle={angle} />
-        <button className="photoToggle" aria-pressed={sf} onClick={()=>{photograph(!sf);siteUrl(!sf,inspection)}}>{sf?"Studio street":"SF photo"}</button>
-        <button className="cardToggle" aria-pressed={quiet} onClick={toggleCard}>SF postcard</button>
-        <button className="modelBtn" onClick={() => show(true)}>
-          3D model
-        </button>
-        <button title="Simulated installation · Open Ellis and Larkin" className="visitSF" onClick={()=>visit(true)}>SF block · 3D</button>
+        <div className="siteNav">
+          <button className="visitSF" onClick={()=>visit(true)}>Explore SF in 3D · Ellis &amp; Larkin ↗</button>
+          <button className="cardToggle" aria-pressed={quiet} onClick={toggleCard}>SF postcard</button>
+        </div>
         {sf&&<div className="credit">Fixed photo · <a href="https://commons.wikimedia.org/wiki/File:Sentinel_Building_San_Francisco_at_night.jpg" target="_blank" rel="noreferrer">Dllu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · Simulated sign and post</div>}
         <button
           className="zoom"
@@ -359,6 +359,12 @@ function App() {
       </div>
       {making&&<Create seed={making==="edit"?drafts[i]:undefined} build={build} close={closeMaker}/>}
       <main>
+        <div className="siteOptions">
+          <button onClick={()=>visit(true)}>Ellis &amp; Larkin · 3D street</button>
+          <button onClick={()=>{setFacade(true);visit(true)}}>710 Ellis · Photo textures</button>
+          <button aria-pressed={sf} onClick={()=>{photograph(!sf);siteUrl(!sf,inspection)}}>{sf?"Studio street":"Kearny St · Fixed photo"}</button>
+          <button onClick={()=>show(true)}>Studio model</button>
+        </div>
         {i===batchIndex&&!quiet&&<div className="runNote">
           <div><strong>Board / Bakery pickup</strong><p>Factory suggested “{batch.audit.suggestion}”. Check the claim against the brief before approving.</p></div>
           <button onClick={()=>{change({...data,technicalHeadline:data.technicalHeadline===batch.audit.suggestion?bakery.technicalHeadline:batch.audit.suggestion});walk(-45);focus("Both")}}>{data.technicalHeadline===batch.audit.suggestion?"Restore checked copy":"Try SDK wording"}</button>
@@ -587,8 +593,8 @@ function App() {
           </div>
         </form>
       </dialog>
-      {ellis&&ready&&<Ellis key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)} create={()=>{visit(false);make("new")}}/>}
-      {model && <Model obstruction={inspection} plates={plates} close={() => show(false)} />}
+      {ellis&&ready&&<Ellis facade={facade} key={String(quiet)} toggleCard={toggleCard} plates={plates} close={()=>visit(false)} create={()=>{visit(false);make("new")}}/>}
+      {model && <Model explore={()=>{show(false);visit(true)}} obstruction={inspection} plates={plates} close={() => show(false)} />}
     </>
   );
 }

@@ -8,8 +8,10 @@ export default function Model({
   plates,
   obstruction=false,
   shelter=false,
+  explore,
   close,
 }: {
+  explore?:()=>void;
   shelter?:boolean;
   obstruction?:boolean;
   plates: { canvas: HTMLCanvasElement }[];
@@ -140,6 +142,7 @@ export default function Model({
           <X />
         </button>
       </div>
+      {explore&&<button className="hot" style={{marginBottom:12}} onClick={explore}>Explore SF in 3D · Ellis &amp; Larkin ↗</button>}
       {msg && <p>{msg}</p>}
       <div ref={host} className="stage" tabIndex={0} aria-label="Drag to explore or use arrow keys and plus or minus"
        onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,start:position}}}

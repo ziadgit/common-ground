@@ -8,7 +8,7 @@ try{
  for(const name of ['shelter','billboard']){
  const shelter=name==='shelter'
  await p.goto((process.argv[2]||'http://127.0.0.1:4173/')+(shelter?'?obstruction':'#checkout'))
- await p.getByText('3D model').click()
+ await p.getByText(shelter?'3D model':'Studio model').click()
  await p.waitForFunction(()=>document.querySelector('.stage canvas')?.width>500)
  const stage=p.locator('.stage')
  const snap=async suffix=>{await p.waitForTimeout(450);await p.screenshot({path:'../evidence/jazz/'+name+suffix+'.jpg',quality:92})}

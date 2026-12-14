@@ -18,7 +18,7 @@ try{
  await snap('mobile')
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await p.getByRole('button',{name:'Studio street'}).click()
- await p.getByText('SF photo').click()
+ await p.getByText('Kearny St · Fixed photo').click()
  assert((await p.locator('.proofCheck code').allTextContents()).every(x=>x.includes('Clear')))
  console.log('Photo, angle, fix, mobile and switching passed.')
 }finally{await b.close()}

@@ -804,3 +804,11 @@ header .choose select{max-width:260px}.inspection{flex-wrap:wrap}
 .ellisEntry span{margin-right:auto}
 .ellisEntry button:last-child{background:#ff783e;color:#18191b}
 @media(max-width:620px){.ellisEntry span{display:none}.ellisEntry button{flex:1}}
+.siteNav{position:absolute;left:3%;right:calc(3% + 52px);top:22px;display:flex;align-items:center;gap:10px}
+.siteNav button{position:static;min-height:39px}
+.siteNav .visitSF{background:#ff783e;color:#131417;font-weight:750;font-size:14px}
+.siteOptions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.siteOptions button{font-size:13px}
+.siteOptions button:first-child{color:#ff966a;border-color:#ff966a77}
+@media(max-width:620px){.siteNav{gap:5px;right:calc(3% + 42px)}.siteNav button,.siteNav .visitSF{font-size:11px;padding:7px;min-height:35px}.siteOptions{display:grid;grid-template-columns:1fr 1fr}.siteOptions button{font-size:11px;padding:9px 4px}}
+@media(max-width:375px){.siteNav button,.siteNav .visitSF{font-size:10px;padding:6px 4px}}

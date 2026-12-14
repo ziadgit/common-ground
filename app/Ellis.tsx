@@ -25,10 +25,10 @@ function coverage([x,y,z]:number[]){
  }
  return Math.round(count/8)
 }
-export default function Ellis({plates,close,toggleCard,create}:{create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
+export default function Ellis({plates,close,toggleCard,create,facade}:{facade:boolean,create:()=>void,toggleCard:()=>void,plates:{canvas:HTMLCanvasElement}[],close:()=>void}){
  const card=!!plates[1].canvas.dataset.postcard
  const dialog=useRef<HTMLDialogElement>(null),host=useRef<HTMLDivElement>(null)
- const [p,set]=useState(card&&!location.search.includes("intersection")?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
+ const [p,set]=useState(facade?views[3].p:card&&!location.search.includes("intersection")&&!location.search.includes("ellis=1")?[3.58,26.51,18.2,16]:views[0].p),[art,select]=useState(-1),[message,status]=useState("Loading Ellis Street…")
  const [playing,play]=useState(false)
  const drag=useRef<{x:number,y:number,p:number[]}|null>(null)
  const draw=useRef(()=>{}),state=useRef({p,art})

@@ -2,7 +2,7 @@
 
 **[Start the demo](https://common-ground-patchwork.vercel.app/) · [Ellis & Larkin, San Francisco](https://common-ground-patchwork.vercel.app/?ellis) · [Make a billboard](https://common-ground-patchwork.vercel.app/?new) · [Open the studio](https://common-ground-patchwork.vercel.app/#checkout) · [Try the bus shelter](https://common-ground-patchwork.vercel.app/?obstruction) · [Watch the 2:41 walkthrough](evidence/Common-Ground-demo.mp4)**
 
-The three-slide introduction shows the intersection, both faces of the billboard and the obstructed view. Choose **Skip to 3D** to go straight to **Ellis & Larkin**, a 3D reconstruction of a real San Francisco billboard site. Choose **South curb** to see the roof block the sign, then **Play sweep** to reveal both messages. Select **Open studio** to edit them.
+The three-slide introduction shows the intersection, both faces of the billboard and the obstructed view. Choose **Skip to 3D** to go straight to **Ellis & Larkin**, a 3D reconstruction of a real San Francisco billboard site. Choose **South curb** to see the roof block the sign, then **Play sweep** to reveal both messages. Select **Open studio** to edit them. From any billboard preview, choose **Explore SF in 3D** to see your artwork on Ellis. Below the preview, **710 Ellis · Photo textures** takes you directly to the photo-mapped facade.
 
 [![Ellis and Larkin intersection in the live 3D demo](evidence/ellis-start.jpg)](https://common-ground-patchwork.vercel.app/?ellis)
 
@@ -47,7 +47,7 @@ Naming Sam and the missing email raised the everyday headline obstruction from 1
 
 ## A real billboard site in San Francisco
 
-[Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Choose **Play sweep** to move the camera around the proposed 48-ridge panel at sign height. The two live campaign images occupy opposite faces and mix in the middle. The **Flat** toggle compares individual designs in the documented format. You can edit in the studio and reopen **SF block · 3D**.
+[Open Ellis & Larkin](https://common-ground-patchwork.vercel.app/?ellis). Switch from **Intersection** to **South curb** to see the corner roof cut across the panel. Raise the camera, then pick **Rooftops** to see the two buildings. Choose **Play sweep** to move the camera around the proposed 48-ridge panel at sign height. The two live campaign images occupy opposite faces and mix in the middle. The **Flat** toggle compares individual designs in the documented format. You can edit in the studio and reopen **Explore SF in 3D · Ellis & Larkin**.
 
 ![3D model of the intersection looking west on Ellis](evidence/ellis-start.jpg)
 
@@ -101,7 +101,7 @@ These are geometric estimates for simulated sites. Font rasterization can vary b
 
 **Bus shelter.** Blender Cycles produced three fixed views. Camera projection maps a rectangular approximation of the post into 800 × 1200 poster space. The browser sums date opacity behind that mask, divides by all date opacity and searches for the nearest zero-overlap position inside the strip. The independent checker matched all nine raw browser ratios. The free camera provides extra visual context and does not alter the measured cameras.
 
-**Real-world reference.** The optional [SF photo](https://common-ground-patchwork.vercel.app/?sf=1) is [Sentinel Building San Francisco at night](https://commons.wikimedia.org/wiki/File:Sentinel_Building_San_Francisco_at_night.jpg) by Dllu, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The studio uses a resized copy, crops and darkens it for display, and overlays a simulated sign and post. The photo and its displayed adaptation are offered under that license. The photograph stays fixed. The sign placement and measurements are illustrative.
+**Real-world reference.** The optional [Kearny Street fixed photo](https://common-ground-patchwork.vercel.app/?sf=1) is [Sentinel Building San Francisco at night](https://commons.wikimedia.org/wiki/File:Sentinel_Building_San_Francisco_at_night.jpg) by Dllu, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The studio uses a resized copy, crops and darkens it for display, and overlays a simulated sign and post. The photo and its displayed adaptation are offered under that license. The photograph stays fixed. The sign placement and measurements are illustrative.
 
 ## Run locally
 

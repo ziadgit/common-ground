@@ -36,7 +36,7 @@ try{
  await p.setViewportSize({width:375,height:820})
  await snap('mobile')
  await p.setViewportSize({width:1440,height:900})
- await btn('3D model').click()
+ await btn('Studio model').click()
  await p.locator('.stage canvas').waitFor()
  await p.getByLabel('Orbit',{exact:true}).press('End')
  await p.getByLabel('Orbit',{exact:true}).press('ArrowLeft')
